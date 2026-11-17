@@ -1,0 +1,21 @@
+{
+  "_about": "Offline background on the two candidates, used when live web search is unavailable (owner request 2026-11-16: the 'Who are Atiku & Amaechi?' and 'Their Achievements' buttons must always give a short history). Compiled 2026-11-16 from the public sources listed; only offices, dates and widely documented roles. Status: compiled by the developer, AWAITING OWNER REVIEW. Edit the text here and restart the API; keep every fact traceable to a listed source.",
+  "reviewStatus": "awaiting_owner_review",
+  "compiled": "2026-11-16",
+  "profiles": {
+    "history": {
+      "text": "Atiku Abubakar was born in 1946 in Jada, in today's Adamawa State. He worked for about 20 years in the Nigeria Customs Service, retiring as a deputy director in 1989, and was Vice President of Nigeria from 1999 to 2007 under President Olusegun Obasanjo. He won the ADC presidential primary in May 2026. Rotimi Amaechi was born in 1965 in Ubima, Rivers State. He was Speaker of the Rivers State House of Assembly from 1999 to 2007, Governor of Rivers State from 2007 to 2015, and Minister of Transportation from 2015 to 2022. The ADC named him Atiku Abubakar's running mate in June 2026.",
+      "sources": ["atiku-wikipedia", "amaechi-wikipedia", "running-mate-premiumtimes"]
+    },
+    "achievements": {
+      "text": "As Vice President from 1999 to 2007, Atiku Abubakar chaired the National Economic Council and the National Council on Privatisation, which oversaw the sale of many loss-making public enterprises. In 2005 he founded the American University of Nigeria in Yola. Rotimi Amaechi chaired the Nigeria Governors' Forum from 2011 to 2015 while Governor of Rivers State. As Minister of Transportation, he oversaw standard gauge railway projects, including the Lagos–Ibadan and Abuja–Kaduna lines.",
+      "sources": ["atiku-wikipedia", "amaechi-wikipedia", "amaechi-ngf"]
+    }
+  },
+  "sources": {
+    "atiku-wikipedia": { "title": "Atiku Abubakar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Atiku_Abubakar", "publisher": "Wikipedia", "retrieved": "2026-11-16" },
+    "amaechi-wikipedia": { "title": "Rotimi Amaechi (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rotimi_Amaechi", "publisher": "Wikipedia", "retrieved": "2026-11-16" },
+    "amaechi-ngf": { "title": "Rt. Hon. Chibuike Rotimi Amaechi (2011–2015), past chairmen", "url": "https://ngf.org.ng/index.php/the-ngf/about-the-ngf/past-chairmen/591-rt-hon-chibuike-rotimi-amaechi-2011-2015", "publisher": "Nigeria Governors' Forum", "retrieved": "2026-11-16" },
+    "running-mate-premiumtimes": { "title": "2027: ADC names Amaechi as Atiku's running mate", "url": "https://www.premiumtimesng.com/news/headlines/887865-2027-adc-names-amaechi-as-atikus-running-mate.html", "publisher": "Premium Times", "retrieved": "2026-11-16" }
+  }
+}
