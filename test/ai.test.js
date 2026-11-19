@@ -4,12 +4,28 @@ import request from 'supertest'
 import { ruleScope, scopeGuard } from '../src/services/ai/scopeGuard.js'
 import { guardResponse } from '../src/services/ai/responseGuard.js'
 import { buildContents, systemInstruction } from '../src/services/ai/prompt.js'
-import { createAnswerer, manifestoStatusKey } from '../src/services/ai/answer.js'
+import { createAnswerer as realCreateAnswerer, stripClosing, manifestoStatusKey } from '../src/services/ai/answer.js'
 import { fixedText } from '../src/services/ai/fixedTexts.js'
 import { createGemini } from '../src/services/ai/gemini.js'
 import { createApp } from '../src/app.js'
 import { parseEnv } from '../src/config/env.js'
 import { createLogger } from '../src/lib/logger.js'
+
+// Owner request 2026-11-19: every campaign answer ends with the closing line, exactly once (except refusals of
+// harmful questions and the "busy" message). Checked here for every campaign answer; the rest is compared as before.
+const NO_BRIEF = { select: () => [], priorities: () => [] }
+const createAnswerer = (o) => {
+  const answer = realCreateAnswerer(o.style === 'campaign' ? { brief: NO_BRIEF, ...o } : o)
+  return async (args) => {
+    const r = await answer(args)
+    if (o.style !== 'campaign' || ['harmful', 'all_models_failed'].includes(r.reason)) return r
+    const closing = fixedText('closingLine', r.language ?? 'en')
+    assert.ok(r.answer.endsWith(closing), `ends with the closing line: ${r.answer}`)
+    assert.equal(r.answer.split(closing).length - 1, 1, 'the closing line appears once')
+    return { ...r, answer: stripClosing(r.answer) }
+  }
+}
+
 
 const TEST_EVIDENCE = [
   // Clearly fictional test evidence (never stored): used only to check the pipeline's behaviour.

@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { rateLimit } from 'express-rate-limit'
 import { maskPII } from '../lib/privacy.js'
 import { sendError } from '../middleware/errors.js'
-import { LANGUAGES, INPUT_MODES, MAX_USER_MESSAGE, PRIORITY_CATEGORIES } from '../models/enums.js'
+import { LANGUAGES, INPUT_MODES, MAX_USER_MESSAGE, CATEGORIES } from '../models/enums.js'
 import { fixedText } from '../services/ai/fixedTexts.js'
 import { PRESET_IDS } from '../services/ai/prewritten.js'
 import { summarise } from '../services/metrics.js'
@@ -17,7 +17,7 @@ const body = z.object({
   language: z.enum(LANGUAGES).default('en'),
   inputMode: z.enum(INPUT_MODES).default('text'),
   conversationId: z.string().regex(/^[a-f0-9]{24}$/i).optional().nullable(),
-  topic: z.enum(PRIORITY_CATEGORIES).optional().nullable(), // set when the question came from a card (retrieval hint)
+  topic: z.enum(CATEGORIES).optional().nullable(), // set when the question came from a card (retrieval hint)
   preset: z.enum(PRESET_IDS).optional().nullable(), // a picture card or "Why Vote ADC?": pre-written answer, no AI call
 })
 const voiceBody = z.object({ metricId: z.string().regex(UUID), voiceMs: z.number().int().min(0).max(120000) })
@@ -57,6 +57,8 @@ const NO_METRICS = { record: async () => {}, voice: async () => false }
 export function chatRouter({ env, answerQuestion, store, prewritten = null, metrics = NO_METRICS }) {
   const router = Router()
   const deadlineMs = env.ANSWER_DEADLINE_MS ?? 15000
+  // Counted from the moment the question arrives (database time included), with room to send the reply in time.
+  const SEND_MARGIN_MS = 1500
 
   router.post(
     '/',
@@ -107,7 +109,7 @@ export function chatRouter({ env, answerQuestion, store, prewritten = null, metr
               busy = true
               controller.abort()
               resolve(busyResult())
-            }, deadlineMs)
+            }, Math.max(1000, deadlineMs - SEND_MARGIN_MS - (Date.now() - t0)))
             let timer2 = null
             answerQuestion({ question, language: input.language, topic: input.topic ?? null, history: conv.history, signal: controller.signal, trace, onText })
               .then(resolve, (err) => {
@@ -121,7 +123,8 @@ export function chatRouter({ env, answerQuestion, store, prewritten = null, metr
         }
         if (res.writableEnded || (controller.signal.aborted && !busy)) return // the visitor left
 
-        const messageId = await store.save(conv.id, { question, inputMode: input.inputMode, language: result.language ?? input.language, result })
+        // The "busy" message is not an answer: it is sent at once and not stored in the conversation.
+        const messageId = busy ? null : await store.save(conv.id, { question, inputMode: input.inputMode, language: result.language ?? input.language, result })
         const totalMs = Date.now() - t0
         const m = summarise({ trace, result, firstWordMs: firstAt ? firstAt - t0 : null, totalMs, busy })
         // Never contains keys or the question: which model, how fast, what failed.

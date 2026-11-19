@@ -1,0 +1,80 @@
+{
+  "updatedAt": "2026-11-19",
+  "note": "Campaign brief provided by the campaign team (owner request 2026-11-19). Points with a 'source' were checked against a public report on 2026-11-19; points without one are the campaign team's own and are shown as 'Campaign team brief'. Used as citable evidence in the campaign answer style, next to the approved knowledge base. Never add numbers, budgets, timelines or projects that are not written here.",
+  "sources": {
+    "atikuSpeech": { "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)", "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/" },
+    "adcManifesto": { "title": "ADC unveils 2027 manifesto (TheCable)", "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/" },
+    "adcBlueprint": { "title": "ADC unveils reform blueprint (Leadership)", "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/" },
+    "itakpeWarri": { "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)", "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/" },
+    "riversHealth": { "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)", "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/" }
+  },
+  "topics": [
+    {
+      "id": "health",
+      "title": "Health: good health for every family",
+      "keywords": ["health", "healthcare", "hospital", "ospital", "clinic", "doctor", "nurse", "medical", "medicine", "drug", "sick", "sickness", "malaria", "insurance", "disease", "treatment", "pregnant", "maternal"],
+      "points": [
+        { "text": "Atiku has said: \"Our ADC government will prioritise healthcare, with emphasis on prevention.\"", "source": "atikuSpeech" },
+        { "text": "The ticket plans massive investment in primary healthcare, the clinics closest to the people.", "source": "atikuSpeech" },
+        { "text": "The ticket will properly equip and staff Nigeria's medical centres of excellence.", "source": "atikuSpeech" },
+        { "text": "The ticket will encourage private investors to build world-class hospitals across the country.", "source": "atikuSpeech" },
+        { "text": "The ADC manifesto promises stronger primary healthcare centres, more Nigerians covered by health insurance, better disease surveillance, and plans to keep doctors and nurses in Nigeria.", "source": "adcManifesto" },
+        { "text": "Amaechi's record: as Governor of Rivers State, Amaechi built more than 110 healthcare centres.", "source": "riversHealth", "record": true }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure: roads, rail, power and ports",
+      "keywords": ["road", "roads", "rail", "railway", "train", "transport", "power", "light", "electricity", "nepa", "energy", "generator", "port", "ports", "border", "borders", "trade", "bridge", "infrastructure", "maritime", "south-south", "industry", "industries"],
+      "points": [
+        { "text": "Atiku calls the power problem an \"economy-destroying energy crisis\" and says electricity is a minimum requirement for industry.", "source": "atikuSpeech" },
+        { "text": "The ticket will remove the bottlenecks blocking investment.", "source": "atikuSpeech" },
+        { "text": "The ADC's economic recovery programme will strengthen infrastructure, encourage investment and improve the living standards of ordinary Nigerians." },
+        { "text": "For the South-South, the ticket plans infrastructure that connects communities, and maritime development." },
+        { "text": "The ticket will develop the southern ports and reopen the land borders so trade can flow." },
+        { "text": "Amaechi's record: as Minister of Transportation, Amaechi oversaw the revival and completion of the Itakpe–Warri railway, commissioned in 2020.", "source": "itakpeWarri", "record": true },
+        { "text": "Amaechi's record: as Governor of Rivers State, Amaechi invested in roads across Rivers State.", "record": true }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Education: every child in school",
+      "keywords": ["education", "school", "schools", "skul", "fees", "teacher", "teachers", "student", "students", "university", "pikin", "children", "child", "learn", "learning", "skills"],
+      "points": [
+        { "text": "The ticket will implement free and compulsory education at primary and secondary levels.", "source": "atikuSpeech" },
+        { "text": "The ticket will declare an emergency in the education sector to widen access to quality schooling." },
+        { "text": "The ticket will give young people skills in leadership, business, technology and innovation." },
+        { "text": "The ticket will improve the welfare of teachers." }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "title": "Farming and food",
+      "keywords": ["farm", "farmer", "farmers", "farming", "food", "hunger", "agric", "agriculture", "irrigation", "harvest", "crops"],
+      "points": [
+        { "text": "The ADC manifesto treats food security as national security.", "source": "adcManifesto" },
+        { "text": "The ticket plans more irrigation, mechanised farming and support for small farmers.", "source": "adcManifesto" }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "keywords": ["security", "insecurity", "police", "policing", "bandit", "bandits", "kidnap", "kidnapping", "crime", "safe", "safety", "attack", "terror"],
+      "points": [
+        { "text": "The ADC manifesto sets out a four-level security plan: local intelligence, state prevention, national coordination and regional cooperation.", "source": "adcBlueprint" },
+        { "text": "The ticket backs decentralised policing, more professional security agencies and better border surveillance.", "source": "adcBlueprint" }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": "Jobs and the economy",
+      "keywords": ["job", "jobs", "work", "unemployment", "economy", "economic", "investment", "investor", "investors", "oil", "business", "manufacturing", "technology", "reform", "reforms", "poor", "poverty", "money", "price", "prices", "cost"],
+      "points": [
+        { "text": "The ticket will attract local and foreign investment to create jobs, with incentives where needed.", "source": "atikuSpeech" },
+        { "text": "The ticket will move Nigeria away from dependence on oil toward production in farming, manufacturing, logistics and technology." },
+        { "text": "The ticket prefers gradual, careful reforms with protection for the poor, instead of shock treatment." }
+      ]
+    }
+  ],
+  "amaechiKeywords": ["amaechi", "amaechi's", "running mate", "vice president", "his record", "track record", "done before", "don do"]
+}

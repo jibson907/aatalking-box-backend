@@ -12,7 +12,7 @@ import { createGemini, geminiOptions } from '../services/ai/gemini.js'
 import { createModelRouter } from '../services/ai/modelRouter.js'
 import { backupModelsFromEnv } from '../services/ai/backupModels.js'
 import { createRetriever } from '../services/knowledge/retrieve.js'
-import { createAnswerer, checkTranslation } from '../services/ai/answer.js'
+import { createAnswerer, checkTranslation, stripClosing } from '../services/ai/answer.js'
 import { translationInstruction } from '../services/ai/prompt.js'
 import { loadPrewritten, PREWRITTEN_FILE } from '../services/ai/prewritten.js'
 
@@ -22,6 +22,8 @@ const PRESETS = [
   { id: 'subsidy', topic: 'subsidy', prompt: "What is Atiku and Amaechi's position on fuel subsidy and the cost of living?" },
   { id: 'education', topic: 'education', prompt: "What are Atiku and Amaechi's plans for education?" },
   { id: 'agriculture', topic: 'agriculture', prompt: "What are Atiku and Amaechi's plans for agriculture and farmers?" },
+  { id: 'health', topic: 'health', prompt: "What are Atiku and Amaechi's plans for health?" },
+  { id: 'infrastructure', topic: 'infrastructure', prompt: "What are Atiku and Amaechi's plans for roads, rail, power and ports?" },
   { id: 'why', topic: null, prompt: "What are Atiku and Amaechi's main policy commitments?" },
 ]
 const LANGS = ['pcm', 'ha', 'yo', 'ig']
@@ -51,11 +53,12 @@ for (const p of PRESETS.filter((x) => !only.length || only.includes(x.id))) {
     console.log(`${p.id}: NOT stored (reason ${r.reason}); the button keeps answering live`)
     continue
   }
+  r.answer = stripClosing(r.answer)
   const entry = { prompt: p.prompt, generatedAt: new Date().toISOString(), model, reviewed: false, en: { answer: r.answer, sources: r.sources.map(({ refType, refId, ...s }) => s) } }
   for (const lang of LANGS) {
     try {
       const t = await gemini.translate({ systemInstruction: translationInstruction(lang), text: r.answer })
-      const problem = checkTranslation(r.answer, t.text)
+      const problem = checkTranslation(r.answer, t.text, lang)
       if (problem) console.log(`  ${p.id} ${lang}: translation rejected (${problem}); English is used`)
       else entry[lang] = { answer: t.text.trim(), sources: entry.en.sources, draft: true }
     } catch (err) {

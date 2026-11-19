@@ -2,11 +2,11 @@
   "answers": {
     "security": {
       "prompt": "What are Atiku and Amaechi's plans for security?",
-      "generatedAt": "2026-11-19T03:36:19.851Z",
+      "generatedAt": "2026-11-19T04:04:48.293Z",
       "model": "backup1",
       "reviewed": false,
       "en": {
-        "answer": "Atiku and Amaechi will strengthen the security architecture, improve training, equipment, and welfare, and expand accountable community-based approaches. They promise to treat the protection of life and property as a state responsibility, not a favour. Atiku also aims to end the insecurity haunting our communities. Help is on the way! On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "answer": "Atiku and Amaechi promise to strengthen security architecture, improve police training, equipment, and welfare. They will implement the Police Pension Board Bill within 30 days of taking office. The ticket backs a four-level security plan including local intelligence and regional cooperation. Atiku aims to end insecurity and restore hope. North and South, one team, one Nigeria. Ready for a safer Nigeria?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -24,6 +24,18 @@
             "statementType": "campaign_statement",
             "label": "Campaign statement",
             "channel": "X @atiku",
+            "title": "ADC Presidential Campaign Council statement: \"After risking their lives for Nigeria, retired police are left to beg\" (Police Dignity Guarantee Plan)",
+            "issuingOrganisation": "ADC Presidential Campaign Council (for Atiku Abubakar)",
+            "sourceClass": "C",
+            "section": "Police Dignity Guarantee Plan (police welfare and pensions)",
+            "page": "statement",
+            "publicationDate": "2026-11-02",
+            "url": "https://x.com/atiku/status/2117303341495488882"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
             "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
@@ -31,11 +43,23 @@
             "page": "post",
             "publicationDate": "2026-11-04",
             "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils reform blueprint (Leadership)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/"
           }
         ]
       },
       "pcm": {
-        "answer": "Atiku and Amaechi go strengthen security architecture, improve training, equipment, and welfare, and expand accountable community-based approaches. Dem promise say dem go treat protection of life and property as state responsibility, no be favour. Atiku also aim to end insecurity wey dey haunt our communities. Help don dey road! On election day, put thumbprint inside ADC box for Atiku and Amaechi!",
+        "answer": "Atiku and Amaechi promise say dem go make security architecture strong, improve police training, equipment, and welfare. Dem go implement Police Pension Board Bill within 30 days of dem take office. The ticket support four-level security plan wey include local intelligence and regional cooperation. Atiku aim say go end insecurity and bring back hope. North and South, one team, one Nigeria. You ready for safer Nigeria?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -53,6 +77,18 @@
             "statementType": "campaign_statement",
             "label": "Campaign statement",
             "channel": "X @atiku",
+            "title": "ADC Presidential Campaign Council statement: \"After risking their lives for Nigeria, retired police are left to beg\" (Police Dignity Guarantee Plan)",
+            "issuingOrganisation": "ADC Presidential Campaign Council (for Atiku Abubakar)",
+            "sourceClass": "C",
+            "section": "Police Dignity Guarantee Plan (police welfare and pensions)",
+            "page": "statement",
+            "publicationDate": "2026-11-02",
+            "url": "https://x.com/atiku/status/2117303341495488882"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
             "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
@@ -60,12 +96,24 @@
             "page": "post",
             "publicationDate": "2026-11-04",
             "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils reform blueprint (Leadership)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "ha": {
-        "answer": "Atiku da Amaechi za su ƙara ƙarfin tsarin tsaro, inganta horarewa, kayan aiki, da alhakin al'umma, kuma za su ƙara hanyoyin al'umma masu amsawa. Sun yi alkawarin da za su daukar kare rayuka da abubuwa a matsayin alhakin gwamnati, ba da alhakin ba. Atiku ma yana nufin ƙare rashin tsaro da ke ɗaukar al'ummominmu. Taimako yana zuwa! A ranar zabe, sanya alamar yatsa a cikin akwatin ADC don Atiku da Amaechi!",
+        "answer": "Atiku da Amaechi sun yi alkawarin karfafa tsarin tsaro, inganta horar da jami'an so, kayan aiki da kuma al'ummar su. Za su gudanar da Dokar Majalisar Ma'aikatan So a cikin kwanaki 30 bayan su shiga ofis. Tikitin yana goyon bayan tsarin tsaro na mataki huɗu wanda ya haɗa da binciken gida da haɗin gwiwa na yanki. Atiku yana nufin kawar da rashin tsaro da kuma mayar da barci. Arewa da Kudu, ƙungiya ɗaya, Najeriya ɗaya. Shin kun shirye don Najeriya mai tsaro?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -83,6 +131,18 @@
             "statementType": "campaign_statement",
             "label": "Campaign statement",
             "channel": "X @atiku",
+            "title": "ADC Presidential Campaign Council statement: \"After risking their lives for Nigeria, retired police are left to beg\" (Police Dignity Guarantee Plan)",
+            "issuingOrganisation": "ADC Presidential Campaign Council (for Atiku Abubakar)",
+            "sourceClass": "C",
+            "section": "Police Dignity Guarantee Plan (police welfare and pensions)",
+            "page": "statement",
+            "publicationDate": "2026-11-02",
+            "url": "https://x.com/atiku/status/2117303341495488882"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
             "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
@@ -90,12 +150,24 @@
             "page": "post",
             "publicationDate": "2026-11-04",
             "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils reform blueprint (Leadership)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "yo": {
-        "answer": "Atiku ati Amaechi yoo mu ilana aabo pọ si, mu ẹkọ, ohun elo, ati iṣẹlẹ dara si, si pẹlu pọ si awọn ọna ti o da lori agbegbe ti o ni iduroṣinṣin. Wọn ṣe ẹtan lati gba idaniloju aabo ayẹ ati ohun-ini gẹgẹbi iṣẹ ti ijọba, kii ṣe ọwọ. Atiku tun fẹ lati dẹkun aabo ti o n fa ebi awọn agbegbe wa. Iṣẹlẹ wa ni ọna! Ni ọjọ idibo, fi ọwọ rẹ sinu ibo ADC fun Atiku ati Amaechi!",
+        "answer": "Atiku ati Amaechi ṣe ẹ̀yà láti mú ìṣètò ààbò lágbára, mú kíkọ́ ọlọ́pàá, ohun èlò, àti àyẹ̀wò àyẹ̀wò wọn dára sí i. Wọ́n yóò ṣe ìṣẹ́ Ìgbìmọ̀ Ìpè Ọlọ́pàá (Police Pension Board Bill) nínú ọjọ́ 30 lẹ́yìn tí wọ́n bá gba iṣẹ́. Ẹgbẹ́ náà ń tọ́ka sí eto ààbò àwọn ìpele mẹ́rin tí ó ní àwọn ìmọ̀ ìwádìí àgbègbè àti ìbáṣepọ̀ àgbègbè. Atiku fẹ́ mú kí àìlẹ́tọ́ àti ìrètí padà. Ìwọ̀rọ̀ àti Ìwọ̀rọ̀, ẹgbẹ́ kan, Nàìjíríà kan. Ṣé o wà fún Nàìjíríà tó dára jù?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -113,6 +185,18 @@
             "statementType": "campaign_statement",
             "label": "Campaign statement",
             "channel": "X @atiku",
+            "title": "ADC Presidential Campaign Council statement: \"After risking their lives for Nigeria, retired police are left to beg\" (Police Dignity Guarantee Plan)",
+            "issuingOrganisation": "ADC Presidential Campaign Council (for Atiku Abubakar)",
+            "sourceClass": "C",
+            "section": "Police Dignity Guarantee Plan (police welfare and pensions)",
+            "page": "statement",
+            "publicationDate": "2026-11-02",
+            "url": "https://x.com/atiku/status/2117303341495488882"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
             "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
@@ -120,12 +204,24 @@
             "page": "post",
             "publicationDate": "2026-11-04",
             "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils reform blueprint (Leadership)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "ig": {
-        "answer": "Atiku na Amaechi ga-egbozi usoro nchekwa, gbozi ọmụmụ, ngwaọrụ, na ọnọdụ ndị ọrụ, ma gbasaa ụzọ ndị obodo nke a na-achịkwa nke ọma. Ha akwụkwala ka ha ga-eche nchekwa nke ndụ na ihe onwunwe dị ka ọrụ steeti, ọ bụghị ọrụ onye ọzọ. Atiku na-achọkwa igbochi enweghị nchekwa na-akpata nsogbu n'obodo anyị. Enyemaka na-abịa! N'ụbọchị ọzụzụ, tinye akara aka n'ime ADC maka Atiku na Amaechi!",
+        "answer": "Atiku na Amaechi akwụkwọ ịkpa ike n'usoro nchekwa, ịkwalite ọzụzụ, ngwaọrụ, na ọnọdụ ndị agha. Ha ga-eme iwu banyere ụgwọ ọrụ ndị agha n'ime ụbọchị 30 ha malitere ọrụ. Otutu a na-akwado usoro nchekwa nke ọkwa anọ, gụnyere ozi nke obodo na mmekọrịta nke mpaghara. Atiku chọrọ ịkwụsị enweghị nchekwa na ịlaghachi uche. Ebe ugwu na ebe etiti, otu otu, otu Naịjirịa. Ị nwere ekele maka Naịjirịa nwere nchekwa?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -143,6 +239,18 @@
             "statementType": "campaign_statement",
             "label": "Campaign statement",
             "channel": "X @atiku",
+            "title": "ADC Presidential Campaign Council statement: \"After risking their lives for Nigeria, retired police are left to beg\" (Police Dignity Guarantee Plan)",
+            "issuingOrganisation": "ADC Presidential Campaign Council (for Atiku Abubakar)",
+            "sourceClass": "C",
+            "section": "Police Dignity Guarantee Plan (police welfare and pensions)",
+            "page": "statement",
+            "publicationDate": "2026-11-02",
+            "url": "https://x.com/atiku/status/2117303341495488882"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
             "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
@@ -150,6 +258,18 @@
             "page": "post",
             "publicationDate": "2026-11-04",
             "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils reform blueprint (Leadership)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://leadership.ng/2027-adc-unveils-reform-blueprint-pledges-zero-impunity-production-driven-economy/"
           }
         ],
         "draft": true
@@ -157,11 +277,11 @@
     },
     "subsidy": {
       "prompt": "What is Atiku and Amaechi's position on fuel subsidy and the cost of living?",
-      "generatedAt": "2026-11-19T03:36:24.939Z",
-      "model": "backup1",
+      "generatedAt": "2026-11-19T04:04:54.529Z",
+      "model": "backup2",
       "reviewed": false,
       "en": {
-        "answer": "Atiku and Amaechi plan to restore a targeted production subsidy for fuel refined in Nigeria. This move supports domestic production and reduces pump prices. Atiku promises to put purchasing power back in Nigerians' hands. The ticket proposes shifting support from importation to local refineries to lower fares and food costs. North and South, one team, one Nigeria. Will you join us?",
+        "answer": "Atiku will restore a targeted production subsidy for fuel refined in Nigeria, putting purchasing power back in the hands of Nigerians and lowering pump prices. This move shifts support from imports to local refineries, helping to bring down transport costs and food prices. Ready for relief?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -202,7 +322,7 @@
         ]
       },
       "pcm": {
-        "answer": "Atiku and Amaechi wan bring back targeted production subsidy for fuel wey dem refine for Nigeria. Dis move go support local production and go reduce price for pump. Atiku promise say e go put purchasing power back for hand of Nigerians. Dis ticket propose say dem go shift support from importation go local refineries so say dem go lower fare and food cost. North and South, one team, one Nigeria. You go join us?",
+        "answer": "Atiku go bring back targeted production subsidy for fuel wey dem refine for Naija, make purchasing power go back for hand of Nigerians and lower pump prices. Dis move go shift support from imports to local refineries, wey go help bring down transport costs and food prices. Ready for relief?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -244,7 +364,7 @@
         "draft": true
       },
       "ha": {
-        "answer": "Atiku da Amaechi suna shirin dawo da tallafin samar da man fetur da aka keɓe don man da ake tacewa a Najeriya. Wannan matakin yana tallafawa samar da man cikin ƙasa kuma yana rage farashin tanki. Atiku ya yi alkawarin mayar da ƙarfin saye ga hannun 'yan Najeriya. Tikitin yana ba da shawarar canza tallafi daga shigo da man zuwa matatun ƙasa don rage kuɗin tikiti da farashin abinci. Arewa da Kudu, ƙungiya ɗaya, Najeriya ɗaya. Za ku shiga tare da mu?",
+        "answer": "Atiku zai dawo da tallafin samar da man fetur da aka keɓe ga wanda aka sarrafa a Najeriya, yana mayar da ƙarfin saye ga 'yan Najeriya kuma yana rage farashin famfon man fetur. Wannan matakin yana canza goyon baya daga shigo da kaya zuwa matatun man fetur na cikin gida, yana taimakawa rage farashin sufuri da na abinci. Shirye don samun sauƙi?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -286,7 +406,7 @@
         "draft": true
       },
       "yo": {
-        "answer": "Atiku àti Amaechi ń gbero láti tún àfọwọ́kọ àtúnṣe ìdájọ́ àgbáyé fún epo tí a ń ṣe ní Nàìjíríà padà. Ìgbésẹ̀ yìí ń ṣe àtìlẹ́yìn fún ìṣèdá ilé-ọba àti dín owó àpò àtẹ̀gùn kù. Atiku ṣe ìlérí láti fi agbára rira padà sí ọwọ́ àwọn ará Nàìjíríà. Ìwé ìtẹ̀jáde náà ń ṣàpèjúwe pípa àtìlẹ́yìn kúrò ní ìmúra wọ̀lú sí àwọn ilé-ìṣèdá ilé-ọba láti dín owó ìrìnàjò àti owó oúnjẹ kù. Ariwa àti Gúúsù, ẹgbẹ́ kan, Nàìjíríà kan. Ṣé o máa darapọ̀ mọ́ wa?",
+        "answer": "Atiku yóò tún ṣe àtúnṣe ìfọkànsí àtúnṣe ìdájọ́ àgbáyé fún epo tí a ti rọ́pò ní Nàìjíríà, kí ó sì fi agbára rira padà sí ọwọ́ àwọn ará Nàìjíríà, kí ó sì dín owó àpò̀ọ̀lù kù. Ìgbésẹ̀ yìí yí àtìlẹ́yìn padà láti ọ̀dọ̀ wọ̀lú sí àwọn ilé-ìṣelọpọ orílẹ̀-èdè, tó ń ràn wọ́n lọ́wọ́ láti dín owó ìrìnàjò àti owó oúnjẹ kù. Ṣé o ti ṣètò fún ìrànlọ́wọ́?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -328,7 +448,7 @@
         "draft": true
       },
       "ig": {
-        "answer": "Atiku na Amaechi chọrọ ibughari ego nkwado mmepụta maka mmanụ aṅụ na-eme n’Nigeria. Nke a ga-akwado mmepụta ime obodo ma belata ọnụ ahịa n’ụlọ ahịa. Atiku kwere nkwa iweta ike ịzụta azụmahịa n’aka ndị Naịjiria. Tiketi na-atụ aro ịgbanwe nkwado site n’mbubata gaa n’ụlọ ọrụ mmanụ ime obodo iji belata ụgwọ njem na ọnụ ahịa nri. North na South, otu otu, otu Nigeria. Ị ga-esonyere anyị?",
+        "answer": "Atiku ga weghachi ego nkwado mmepụta maka mmanụ aṅụ na-eme n’Nigeria, weghachite ike ịzụta n’aka ndị Naịjiria ma belata ọnụ ahịa pom. Nke a ga-eme ka nkwado si n’mbubata gaa n’ụlọ ọrụ mmanụ ime obodo, nyere belata ụgwọ njem na ọnụ ahịa nri. Ị dị njikere inweta mgbapụta?",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -372,11 +492,11 @@
     },
     "education": {
       "prompt": "What are Atiku and Amaechi's plans for education?",
-      "generatedAt": "2026-11-19T03:45:07.556Z",
-      "model": "backup1",
+      "generatedAt": "2026-11-19T04:05:00.042Z",
+      "model": "backup2",
       "reviewed": false,
       "en": {
-        "answer": "Atiku and Amaechi aim to reform schools to focus on science, technology, vocational training, agriculture, digital skills, and critical thinking. They envision ensuring no brilliant child is denied tertiary education due to poverty. This is a unity and rescue ticket for every Nigerian. On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "answer": "The Atiku–Amaechi ticket will implement free and compulsory education at primary and secondary levels, declare an emergency in the education sector to widen access to quality schooling, give young people skills in leadership, business, technology and innovation, and improve the welfare of teachers. Atiku also envisions schools placing greater emphasis on science, technology, vocational education, agriculture, digital skills, critical thinking and entrepreneurship, and ensuring no brilliant child is denied tertiary education because of poverty.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -389,11 +509,35 @@
             "page": "paragraph 50",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ]
       },
       "pcm": {
-        "answer": "Atiku and Amaechi wan reform skul so say e go focus on science, technology, vocational training, agriculture, digital skills, and critical thinking. Dem wan make sure say no smart pikin go lose tertiary education because of poverty. Na unity and rescue ticket for every Nigerian. For election day, put your thumbprint inside ADC box for Atiku and Amaechi!",
+        "answer": "Atiku–Amaechi ticket go implement free and compulsory education for primary and secondary levels, declare emergency for education sector to widen access to quality schooling, give young people skills for leadership, business, technology and innovation, and improve welfare of teachers. Atiku still envision say schools go put more emphasis on science, technology, vocational education, agriculture, digital skills, critical thinking and entrepreneurship, and make sure say no brilliant pikin go denied tertiary education because of poverty.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -406,12 +550,36 @@
             "page": "paragraph 50",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ],
         "draft": true
       },
       "ha": {
-        "answer": "Atiku da Amaechi suna nufin gyara makarantu don mai hankali, fasaha, horar da ayyukan hannu, noma, ƙwarewar dijital, da tunani mai mahimmanci. Suna ganin tabbatar da cewa babu ɗaya daga cikin ƙwararrun Ɗa'ira da za a hana shi karatun digiri saboda talauci. Wannan tikitin haɗin kai da taimako ne ga kowane Najeriya. A ranar zabe, sanya alamar maki a cikin akwatin ADC don Atiku da Amaechi!",
+        "answer": "Tikitin Atiku–Amaechi zai aiwatar da ilimi kyauta da tilas a matakan firamare da sakandare, ya ayyana gaggawa a bangaren ilimi don faɗaɗa damar samun ingantaccen ilimi, ya ba matasa ƙwarewa a shugabanci, kasuwanci, fasaha da ƙirƙira, kuma ya inganta jin daɗin malamai. Atiku kuma yana ganin makarantun za su ba da ƙarin hankali ga kimiyya, fasaha, ilimin sana'a, noma, ƙwarewar dijital, tunani mai zurfi da ƙirƙira kasuwanci, tare da tabbatar da cewa babu ɗa mai basira da za a hana shi samun ilimin jami'a saboda talauci.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -424,12 +592,36 @@
             "page": "paragraph 50",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ],
         "draft": true
       },
       "yo": {
-        "answer": "Atiku ati Amaechi ni wọn fẹ́ ṣe atunṣe ile-iwe lati fi agbara silori imọ-jinlẹ, imọ-ẹrọ, ẹkọ iṣẹ, agbo, agbara digital, ati imọran pataki. Wọn n ronu nipa dídúróṣinṣin pé ọmọde alayọ kankan kò ní láti padanu ẹkọ giga nitori aṣiwaju. Èyí ni tikẹti àpapọ̀ àti ìfọwọ́sowọ́pọ̀ fún gbogbo ọmọ Nàìjíríà. Lọjọ́ ìdìbò, fi àmì ọwọ́ rẹ sí inú apoti ADC fún Atiku ati Amaechi!",
+        "answer": "Tiketi Atiku–Amaechi yóò ṣe imúlò ẹ̀kọ́ ọ̀fẹ́ àti dandan ní ipele ilé‑ẹ̀kọ́ alakọ́bẹrẹ àti alákọ́ọ̀rẹ́, yóò kede pajawiri nípa ẹ̀ka ẹ̀kọ́ láti fa ààyè sí i fún ìmọ̀ ẹ̀kọ́ tó dára, yóò fún àwọn ọdọ ní ọgbọ́n ní ìdarí, ọjà, imọ̀ ẹrọ àti àtúnṣe, tí yóò sì mú ìbáṣepọ̀ àwọn olùkọ́ dára sí i. Atiku tún ń rò pé kí ilé‑ẹ̀kọ́ kó àkúnya sí i lórí sáyẹ́ǹsì, imọ̀ ẹrọ, ẹ̀kọ́ iṣẹ́ ọwọ́, ọ̀gbìn, ọgbọ́n onítànà, ìrònú tó jinlẹ̀ àti ìdásílẹ̀ ilé‑iṣẹ́, tí yóò sì rí i dájú pé kò sí ọmọ tó ní ọgbọ́n tó ń kọ́ ẹ̀kọ́ gíga tí àìní owó yóò dá a dúró.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -442,12 +634,36 @@
             "page": "paragraph 50",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ],
         "draft": true
       },
       "ig": {
-        "answer": "Atiku na Amaechi chọrọ ịgbanwe ụlọ akwụkwọ ka ha lekwasị anya na sayensị, teknụzụ, ọmụmụ ọrụ, ugbo, ike dijitalụ, na echiche dị mkpa. Ha na-ahụ ụzọ ebe ọ bụla nwa ọhụrụ nwere ike ịga ụlọ akwụkwọ elu n'enweghị nsogbu n'ụdị ọbịa. Nke a bụ tike nke otu na nkwụsi ike banyere onye Naijiria ọ bụla. N'ụbọchị ọzụzụ, tinye akara aka gị n'ime oghere ADC maka Atiku na Amaechi!",
+        "answer": "Atiku–Amaechi ga-eme ka e nwee agụmakwụkwọ n'efu na nke a chọrọ n'ogo mbụ na nke sekọndrị, kwupụta mberede n'ogbe agụmakwụkwọ iji mee ka ohere n'ịmụ ihe dị mma gbasaa, nye ndị ntorobịa nka n'ịduzi, azụmahịa, teknụzụ na mmepe, ma melite ọnọdụ ndị nkuzi. Atiku na-ahụkwa ka ụlọ akwụkwọ tinye nnukwu ihe n'ịtụle sayensị, teknụzụ, agụmakwụkwọ ọrụ, ugbo, nka dijitalụ, echiche n'ịtụle ihe na imepụta azụmahịa, ma jide n'aka na ọ nweghị nwa amamihe ga-anaghị enweta agụmakwụkwọ mahadum n'ihi ụkọ akụ.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -460,6 +676,30 @@
             "page": "paragraph 50",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ],
         "draft": true
@@ -467,24 +707,12 @@
     },
     "agriculture": {
       "prompt": "What are Atiku and Amaechi's plans for agriculture and farmers?",
-      "generatedAt": "2026-11-19T03:45:13.649Z",
+      "generatedAt": "2026-11-19T04:08:25.161Z",
       "model": "backup1",
       "reviewed": false,
       "en": {
-        "answer": "Atiku and Amaechi aim to ensure farmers have roads to markets, storage facilities, and functioning markets. They also promise to expand transparent access to finance for farmers. This is a unity and rescue ticket for every Nigerian. On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "answer": "Atiku and Amaechi plan to boost food security with more irrigation and mechanised farming. They will expand transparent access to finance for farmers. Atiku also aims to ensure roads, storage, and markets for produce. This is a unity and rescue ticket for every Nigerian. Ready to support farmers?",
         "sources": [
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Roads, storage and markets for farmers (vision)",
-            "page": "paragraph 102",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
           {
             "statementType": "campaign_statement",
             "label": "Campaign statement",
@@ -496,24 +724,24 @@
             "page": "paragraph 49",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
           }
         ]
       },
       "pcm": {
-        "answer": "Atiku and Amaechi wan make sure say farmers go get road go market, storage facility, and market wey dey work well. Dem also promise say dem go expand transparent access to finance for farmers. Na unity and rescue ticket na this for every Nigerian. On election day, put your thumbprint inside ADC box for Atiku and Amaechi!",
+        "answer": "Atiku and Amaechi wan use more irrigation and mechanised farming to make food security better. Dem go open up transparent access to finance for farmers. Atiku also wan make sure say roads, storage, and markets for produce dey. Na unity and rescue ticket for every Nigerian be dis. You ready to support farmers?",
         "sources": [
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Roads, storage and markets for farmers (vision)",
-            "page": "paragraph 102",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
           {
             "statementType": "campaign_statement",
             "label": "Campaign statement",
@@ -525,25 +753,25 @@
             "page": "paragraph 49",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "ha": {
-        "answer": "Atiku da Amaechi suna nufin tabbatar da cewa masu noma suna da hanyoyi zuwa kasuwa, wuraren ajiya, da kasuwanni da ake amfani da su. Suna kuma ayyana cewa za su kara buɗe hanyoyin samun kuɗi masu bayyana ga masu noma. Wannan tikitin haɗin kai da taimako ne ga kowane ɗan Najeriya. A ranar zabe, sanya alamar yatsa a cikin akwatin ADC don Atiku da Amaechi!",
+        "answer": "Atiku da Amaechi suna shirin kara tsaro abinci ta hanyar ƙara ayyukan ruwa da ayyukan noma masu amfani da na'urori. Za su kara buɗe hanyoyin samun kuɗi masu bayyana ga masu noma. Atiku ma yana nufin tabbatar da hanya, ajiyar kayan aiki, da kasuwa don samar da kayan noma. Wannan tikitin haɗin kai da gyaran kasa ne ga kowane ɗan Najeriya. Shin kun shirye a goyon bayan masu noma?",
         "sources": [
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Roads, storage and markets for farmers (vision)",
-            "page": "paragraph 102",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
           {
             "statementType": "campaign_statement",
             "label": "Campaign statement",
@@ -555,25 +783,25 @@
             "page": "paragraph 49",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "yo": {
-        "answer": "Atiku àti Amaechi ń lèpa láti rí i pé àwọn agbẹ́ ní ọ̀nà sí ọjà, ilé ìkópa, àti ọjà tó ń ṣiṣẹ́. Wọ́n tún ṣe ìlérí láti gbooro àìmọ̀ye àìmọ̀ye ìwọ̀n àǹfààní owó fún àwọn agbẹ́. Èyí ni tikẹ́ẹ̀tì àìmọ̀kan àti ìgbàlà fún gbogbo ará Nàìjíríà. Lọ́jọ́ ìdìbò, fi àmọ́ràn ọwọ́ rẹ̀ sínú àpótí ADC fún Atiku àti Amaechi!",
+        "answer": "Atiku ati Amaechi ni a gbagbe lati mu ilọsiwaju ni aabo ounjẹ nipasẹ ẹrọ idanbo ati iṣẹ agbègbè ti o ni ẹrọ. Wọn yoo mu iṣakoso siwaju si awọn olugbe ounjẹ. Atiku tun fẹ lati rii daju pe oju-ọna, ibi ipamọ, ati ọja fun awọn ẹrọ ounjẹ wa. Eyi ni tikẹti ayọ ati ifọwọyi fun gbogbo eniyan Nàìjíríà. Ṣe o ṣetan lati ṣe atilẹyin fun awọn olugbe ounjẹ?",
         "sources": [
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Roads, storage and markets for farmers (vision)",
-            "page": "paragraph 102",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
           {
             "statementType": "campaign_statement",
             "label": "Campaign statement",
@@ -585,25 +813,25 @@
             "page": "paragraph 49",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
           }
         ],
         "draft": true
       },
       "ig": {
-        "answer": "Atiku na Amaechi chọrọ ime ka ndị ọrụ ugbo nwee ụzọ gaa ahịa, ebe nchekwa, na ahịa na-arụ ọrụ. Ha kwere nkwa ịgbasawanye ohere doro anya ịnweta ego maka ndị ọrụ ugbo. Nke a bụ tiketi nkwado na nzọpụta maka onye Nigeria niile. N’ụbọchị ntuli aka, tinye mkpịsị aka n’ime igbe ADC maka Atiku na Amaechi!",
+        "answer": "Atiku na Amaechi na-eche ike ịkwalite nchekwa nri site na ịmepụta ụzọ ịdọrọ mmiri karịa na ịmepụta ụzọ ịkụ ihe site na iji igwe. Ha ga-akwado ịbawanye ohere ịnweta ego n'ụzọ doro anya maka ndị ọrụ ugbo. Atiku na-eche obere ịhụ na ụzọ, ebe nchekwa, na ahịa maka ihe ọrụ ugbo dị. Nke a bụ tiketi nke otu na nkwụsi ike maka onye Naijiria ọ bụla. Ị nwere ebumnobi ịkwado ndị ọrụ ugbo?",
         "sources": [
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Roads, storage and markets for farmers (vision)",
-            "page": "paragraph 102",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
           {
             "statementType": "campaign_statement",
             "label": "Campaign statement",
@@ -615,6 +843,18 @@
             "page": "paragraph 49",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
           }
         ],
         "draft": true
@@ -622,11 +862,11 @@
     },
     "why": {
       "prompt": "What are Atiku and Amaechi's main policy commitments?",
-      "generatedAt": "2026-11-19T03:45:23.903Z",
+      "generatedAt": "2026-11-19T04:08:50.260Z",
       "model": "backup2",
       "reviewed": false,
       "en": {
-        "answer": "Atiku and Amaechi will boost security by strengthening the architecture, training, equipment and welfare and expanding accountable community‑based approaches. They will restore a targeted fuel subsidy that supports fuel refined in Nigeria and lowers pump prices. They will treat broadband and digital connectivity as essential national infrastructure. At least 30 percent of their legislative candidates will be under forty, with many under thirty. Their vision is to end insecurity, restore hope to young people and make Nigeria affordable again.",
+        "answer": "Atiku and Amaechi will end the insecurity that haunts our communities and restore hope to our young people. They will strengthen the security architecture with better training, equipment and welfare and expand community‑based security. They promise to restore a targeted fuel subsidy that supports locally refined fuel and lowers pump prices. They will treat broadband and digital connectivity as essential national infrastructure. They also aim to have at least 30 percent of legislative candidates under forty, with many under thirty.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -647,20 +887,8 @@
             "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
-            "section": "Young candidates for legislative seats",
-            "page": "paragraph 41",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Strengthen the security architecture and community-based security",
-            "page": "paragraph 53",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
           },
@@ -675,23 +903,11 @@
             "page": "post",
             "publicationDate": "2026-09-24",
             "url": "https://x.com/atiku/status/2103190461577900152"
-          },
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Broadband as essential national infrastructure",
-            "page": "paragraph 51",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
           }
         ]
       },
       "pcm": {
-        "answer": "Atiku and Amaechi go boost security by strengthen di architecture, training, equipment and welfare plus expand accountable community‑based approaches. Dem go restore one targeted fuel subsidy wey support fuel wey dem refine for Nigeria and lower pump prices. Dem go treat broadband and digital connectivity as essential national infrastructure. At least 30 percent of their legislative candidates go dey under forty, with many under thirty. Their vision na to end insecurity, restore hope to young people and make Nigeria affordable again.",
+        "answer": "Atiku and Amaechi go end di insecurity wey dey haunt our communities and restore hope to our young people. Dem go strengthen di security architecture with better training, equipment and welfare and expand community‑based security. Dem promise to restore a targeted fuel subsidy wey support locally refined fuel and lower pump prices. Dem go treat broadband and digital connectivity as essential national infrastructure. Dem also aim to get at least 30 percent of legislative candidates under forty, with many under thirty.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -712,20 +928,8 @@
             "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
-            "section": "Young candidates for legislative seats",
-            "page": "paragraph 41",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Strengthen the security architecture and community-based security",
-            "page": "paragraph 53",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
           },
@@ -740,24 +944,12 @@
             "page": "post",
             "publicationDate": "2026-09-24",
             "url": "https://x.com/atiku/status/2103190461577900152"
-          },
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Broadband as essential national infrastructure",
-            "page": "paragraph 51",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
           }
         ],
         "draft": true
       },
       "yo": {
-        "answer": "Atiku àti Amaechi yóò mú ààbò pọ̀ sí i nípa lílo àgbáyé amáyédẹrùn, ìmọ̀ ẹ̀kọ́, ohun èlò àti ìtọ́jú, àti ní fífi àbá àjọṣepọ̀ tó ń ṣàkóso lórí àwùjọ kún. Wọ́n yóò tún àfọwọ́kọ́ epo tó ń ṣe àfiyèsí fún epo tí a ń ṣe ní Nàìjíríà padà, tí yóò sì dín owó epo tó wà lórí pùmpùmù kù. Wọ́n yóò kà amúgbáyé àgbáyé àti ìbáṣepọ̀ oníkọ̀ọ̀kan gẹ́gẹ́ bí amáyédẹrùn orílẹ̀-èdè pàtàkì. Kò kéré ju 30% àwọn olùdíje àgbàjọ wọn lọ́ọ̀dọ̀ àgbàjọ àtẹ̀yìnwá, pẹ̀lú ọ̀pọ̀lọpọ̀ tí kò tíì pé ogún ọdún. Ìran wọn ni láti parí àìlera, tún ìrètí fún àwọn ọdọ padà, kí Nàìjíríà sì di orílẹ̀-èdè tó lè ráyè ra ohun tí ó wúlò.",
+        "answer": "Atiku àti Amaechi yóò parí àìlera tó ń hàn ní àwùjọ wa, kí wọ́n sì tún ràn àwọn ọ̀dọ́ wa lọ́wọ́. Wọ́n yóò mú àgbáyé ààbò pọ̀ sí i pẹ̀lú ìmọ̀ràn tó dára, ohun èlò tó péye àti ìtọ́jú, wọ́n sì máa gbooro ààbò tó dá lórí àwùjọ. Wọ́n ṣe ìlérí láti tún àfọwọ́kọ epo tó ń ṣe àfiyèsí epo tó ń ṣe ní orílẹ̀-èdè wa padà, kí ó sì dín owó epo tó wà lórí pùmpùmù kù. Wọ́n yóò kà amúgbáwọ̀lé àgbáyé àti ìbánisọ̀rọ̀ oníṣàkóso gẹ́gẹ́ bí amáyédẹrùn orílẹ̀-èdè pàtàkì. Wọ́n tún ní àfọ̀mọ́ra láti ní o kere ju 30% àwọn olùdíje àgbègbè ní ọdún mẹ́rìnlá, pẹ̀lú ọ̀pọ̀lọpọ̀ tó wà ní ọdún mẹ́tàdínlógọ́rin.",
         "sources": [
           {
             "statementType": "campaign_statement",
@@ -778,20 +970,8 @@
             "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
             "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
             "sourceClass": "C",
-            "section": "Young candidates for legislative seats",
-            "page": "paragraph 41",
-            "publicationDate": "2026-08-12",
-            "url": "https://x.com/atiku/status/2087552029358956958"
-          },
-          {
-            "statementType": "campaign_statement",
-            "label": "Campaign statement",
-            "channel": "X @atiku",
-            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
-            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
-            "sourceClass": "C",
-            "section": "Strengthen the security architecture and community-based security",
-            "page": "paragraph 53",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
           },
@@ -806,6 +986,24 @@
             "page": "post",
             "publicationDate": "2026-09-24",
             "url": "https://x.com/atiku/status/2103190461577900152"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi ga kwụsị enweghị nchekwa nke na-eme ka obodo anyị nwee nsogbu ma weghachite olileanya n’ime ndị ntorobịa anyị. Ha ga-eme ka usoro nchekwa sie ike site n’ịzụlite ọzụzụ ka mma, akụrụngwa na nlekọta, ma gbasaa nchekwa dabere n’ọha. Ha kwere nkwa ịweghachite ego nkwụnye ụgwọ mmanụ ụgbọala a na-elekwasị anya nke na-akwado mmanụ a na-eme n’ime obodo ma belata ọnụ ahịa mmanụ n’ụlọ ahịa. Ha ga-ewere broadband na njikọ dijitalụ dịka ihe owuwu mba dị mkpa. Ha nwekwara ebumnuche inwe opekata mpe pasentị iri atọ (30%) nke ndị ndọrọ ndọrọ ọchịchị n’ụlọ omebe iwu dị n’ala afọ iri anọ, ọtụtụ n’ime ha dị n’ala afọ iri atọ.",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
           },
           {
             "statementType": "campaign_statement",
@@ -818,6 +1016,448 @@
             "page": "paragraph 51",
             "publicationDate": "2026-08-12",
             "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "health": {
+      "prompt": "What are Atiku and Amaechi's plans for health?",
+      "generatedAt": "2026-11-19T04:08:29.813Z",
+      "model": "backup1",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi plan massive investment in primary healthcare, the clinics closest to the people. They will properly equip and staff medical centres of excellence. The ticket will encourage private investors to build world-class hospitals across the country. They aim to keep doctors and nurses in Nigeria. Amaechi’s record shows he built more than 110 healthcare centres as Governor. Help is on the way. Ready for better health?",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi wan do big investment for primary healthcare, wey be the clinics wey dey close to people. Dem go fit well well and put staff for medical centres of excellence. The ticket go encourage private investors to build world-class hospitals for all over the country. Dem wan keep doctors and nurses for Nigeria. Amaechi record show say e build pass 110 healthcare centres as Governor. Help don dey come. You ready for better health?",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/"
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Atiku da Amaechi suna shirin manyan zuba jari a kiwon lafiya na farko, asibitocin da ke kusa da mutane. Za su daidaita kayan aiki da ma’aikata a cibiyoyin kiwon lafiya na ƙwararru. Tikitin zai ƙarfafa masu saka hannun jari masu zaman kansu su gina manyan asibitoci na duniya a fadin ƙasa. Sun nufin riƙe likitoci da nas da ke Najeriya. Tarihin Amaechi ya nuna ya gina fiye da cibiyoyin kiwon lafiya 110 a lokacin da yake Gwamna. Taimako na kan hanya. Shirye don kiwon lafiya mafi kyau?",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku àti Amaechi ń gbero idoko-owo ńlá ní ilé ìwòsàn àkọ́kọ́, àwọn ilé ìwòsàn tó wà tó ṣì jìnà sí àwọn ènìyàn. Wọ́n máa ṣe amúgbáyé tó péye àti pèsè oṣiṣẹ tó péye fún àwọn ilé ìwòsàn àgbáyé. Ìtòsí yìí máa gba àwọn olùdọ́gba aládàáni láàyè láti kọ́ ilé ìwòsàn tó ga jùlọ ní gbogbo orílẹ̀-èdè. Wọ́n ní àfọ̀mọ́ra láti pa àwọn dókítà àti nọọsi mọ́ ní Nàìjíríà. Ìtàn Amaechi fi hàn pé ó kọ́ ilé ìwòsàn tó ju 110 lọ gẹ́gẹ́ bí Gómìnà. Ìrànlọ́wọ́ ń bọ̀. Ṣé o ṣetán fún ìlera tó dára jù?",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi nwere atụmatụ itinye nnukwu ego n’ụlọ ọgwụ mbụ, ndị ụlọ ọgwụ dị nso n’ọtụtụ mmadụ. Ha ga-eme ka ụlọ ọgwụ ndị mara mma nwee akụrụngwa zuru ezu ma nwee ndị ọrụ kwesịrị ekwesị. Tiketi ahụ ga-akwalite ndị nwe ego ikwuputa ụlọ ọgwụ dị elu n’ụwa n’ala niile. Ha chọrọ idobe ndị dọkịta na ndị nọọsụ n’Nigeria. Akụkọ Amaechi na-egosi na ọ wụpụtara karịa 110 ụlọ ọgwụ dịka Gọvanọ. Enyemaka dị n’ụzọ. Ị dị njikere maka ahụike ka mma?",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "ADC unveils 2027 manifesto (TheCable)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.thecable.ng/adc-unveils-2027-manifesto-proposes-living-wage-production-driven-economy/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Rivers primary health centres under Governor Amaechi (Channels TV, 2012)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.channelstv.com/2012/04/07/rivers-to-establish-three-referral-hospitals-in-senatorial-zones/"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "infrastructure": {
+      "prompt": "What are Atiku and Amaechi's plans for roads, rail, power and ports?",
+      "generatedAt": "2026-11-19T04:08:36.038Z",
+      "model": "backup2",
+      "reviewed": false,
+      "en": {
+        "answer": "The Atiku–Amaechi ticket will remove bottlenecks blocking investment and strengthen infrastructure across the country, building roads, expanding rail, fixing power and developing ports. Amaechi’s record shows he revived the Itakpe–Warri railway as Minister of Transportation and invested heavily in roads while Governor of Rivers State, proving the ticket can deliver on rail and road projects. The ticket also plans to develop southern ports and reopen land borders so trade can flow.",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku–Amaechi ticket go comot bottlenecks wey dey block investment and strengthen infrastructure for di whole country, build road, expand rail, fix power and develop ports. Amaechi record show say e revive di Itakpe–Warri railway as Minister of Transportation and invest well well for road while e dey Governor of Rivers State, prove say di ticket fit deliver rail and road projects. Di ticket still plan to develop southern ports and open land borders again make trade fit flow.",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Tikitin Atiku–Amaechi zai cire ƙalubale da ke hana zuba jari kuma ya ƙarfafa ababen more rayuwa a fadin ƙasa, yana gina hanyoyi, faɗaɗa ƙafar ƙasa, gyara wutar lantarki da haɓaka tashoshin jiragen ruwa. Tarihin Amaechi ya nuna cewa ya farfado da layin ƙafar ƙasa na Itakpe–Warri a matsayin Ministan Sufuri kuma ya zuba jari sosai a hanyoyi yayin da yake Gwamnan Jihar Rivers, yana nuna cewa tikitin na iya aiwatar da ayyukan ƙafar ƙasa da hanyoyi. Tikitin kuma yana shirin haɓaka tashoshin kudancin ƙasa da buɗe iyakokin ƙasa don kasuwanci ya gudana.",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Tiketi Atiku–Amaechi yóò yọ́ àwọn ìdènà tó ń dènà ìdókọ̀lé owó wọlé kúrò, kí ó sì mú amáyédẹrùn amáyédẹrùn pọ̀ sí i ní gbogbo orílẹ̀-èdè, kí ó kọ́ ọ̀nà, kí ó gboorọ́ sílẹ̀ ọkọ̀ ojú‑irin, kí ó tún àgbáyé amúyẹ̀ pọ̀, kí ó sì ṣe àgbékalẹ̀ ibùdó̀ omi. Ìtàn iṣẹ́ Amaechi fi hàn pé ó tún ọkọ̀ ojú‑irin Itakpe–Warri ṣe gẹ́gẹ́ bí Minisita ìrìnàjò, ó sì ṣe ìdókọ̀lé tó pọ̀ síi ní ọ̀nà nígbà tó wà gẹ́gẹ́ bí Gómìnà Ìpínlẹ̀ Rivers, tó ń jẹ́ kí tiketi lè ṣe àfikún sí iṣẹ́ ọkọ̀ ojú‑irin àti ọ̀nà. Tiketi náà tún ní ètò láti ṣe àgbékalẹ̀ ibùdó̀ omi gúúsù, kí ó sì tún ṣí ààlà ilẹ̀ padà kí ìṣòwò lè rìn.",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku–Amaechi tiketi ga ewepụ ihe mgbochi na-egbochi itinye ego ma wulite akụrụngwa n’ala niile, wulite ụzọ, gbasaa ụgbọ oloko, dozie ọkụ na mepụta ọdụ ụgbọ mmiri. Akụkọ Amaechi na-egosi na o weghachiri ụgbọ oloko Itakpe–Warri dịka Minista nke njem ma tinye ego nke ukwuu n’ụzọ mgbe ọ bụ Gọvanọ nke steeti Rivers, na-egosi na tiketi nwere ike imezu ọrụ ụgbọ oloko na ụzọ. Tiketi ahụkwa na-eme atụmatụ ịmepụta ọdụ ụgbọ mmiri ndịda ma megharia ókèala ka azụmahịa nwee ike ịga.",
+        "sources": [
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Full text of Atiku's speech after emerging ADC presidential candidate (Legit.ng)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://www.legit.ng/politics/1711961-full-text-atikus-speech-emerging-adc-presidential-candidate-2027-election/"
+          },
+          {
+            "statementType": null,
+            "label": "Public source",
+            "channel": null,
+            "title": "Itakpe–Ajaokuta–Warri rail line inaugurated (State House)",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": "https://statehouse.gov.ng/after-30-years-in-limbo-president-buhari-inagurates-326-km-itakpe-ajaokuta-warri-rail-line/"
+          },
+          {
+            "statementType": "campaign_brief",
+            "label": "Campaign team brief",
+            "channel": null,
+            "title": "Points provided by the Atiku–Amaechi campaign team",
+            "issuingOrganisation": null,
+            "sourceClass": null,
+            "section": null,
+            "page": null,
+            "publicationDate": null,
+            "url": null
           }
         ],
         "draft": true
@@ -825,5 +1465,5 @@
     }
   },
   "note": "Generated by `npm run prewrite` from approved material only (same prompts and response guard as live answers). Owner review required; non-English versions are drafts awaiting native-speaker review. Regenerate after the approved material changes.",
-  "updatedAt": "2026-11-19T03:45:33.126Z"
+  "updatedAt": "2026-11-19T04:08:54.237Z"
 }

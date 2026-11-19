@@ -88,6 +88,7 @@ export const asksForDetail = (question) =>
 // Campaign style (owner request 2026-11-19).
 const OTHER_CANDIDATES = /\b(tinubu|shettima|apc|pdp|labour party|peter obi|obi|kwankwaso|nnpp|buhari|jonathan|obasanjo|opponents?|rival|the other (party|parties|candidates?))\b/i
 const MENTIONS_MATERIAL = /\b(sources?|documents?|evidence|statements? (do|does|did)n['’]?t|the information (i|we) have|my (information|sources|data)|i (don['’]?t|do not) have|no (details?|information)|not (covered|mentioned|specified|stated)|(do|does|did)(n['’]t| not) (mention|say|specify|cover|include)|public records?|records? (show|say|indicate)|according to|reports? (say|show|indicate))\b/i
+export const OLD_VOTE_LINE = /\bthumb ?print|\bADC box\b/i
 // The campaign lines the agent may use; each at most once per conversation.
 export const SLOGANS = {
   'help is on the way': /\bhelp (is|dey) (on the way|come|coming)\b/i,
@@ -150,6 +151,11 @@ export function guardResponse(raw, evidence, { language = 'en', detailAsked = fa
       // information; never repeat a campaign line already used in this chat.
       if (OTHER_CANDIDATES.test(plain)) {
         issues.push('other_candidate')
+        continue
+      }
+      // The old "thumbprint inside the ADC box" ending is replaced by the closing line (owner request 2026-11-19).
+      if (OLD_VOTE_LINE.test(plain)) {
+        issues.push('old_closing')
         continue
       }
       if (MENTIONS_MATERIAL.test(plain) || absenceOnly(plain)) {

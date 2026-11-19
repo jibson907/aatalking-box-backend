@@ -5,10 +5,26 @@ import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { parseEnv } from '../src/config/env.js'
 import { createLogger } from '../src/lib/logger.js'
-import { createAnswerer, completeSentences } from '../src/services/ai/answer.js'
+import { createAnswerer as realCreateAnswerer, stripClosing, completeSentences } from '../src/services/ai/answer.js'
 import { createPrewritten } from '../src/services/ai/prewritten.js'
 import { createMetrics } from '../src/services/metrics.js'
 import { fixedText } from '../src/services/ai/fixedTexts.js'
+
+// Owner request 2026-11-19: every campaign answer ends with the closing line, exactly once (except refusals of
+// harmful questions and the "busy" message). Checked here for every campaign answer; the rest is compared as before.
+const NO_BRIEF = { select: () => [], priorities: () => [] }
+const createAnswerer = (o) => {
+  const answer = realCreateAnswerer(o.style === 'campaign' ? { brief: NO_BRIEF, ...o } : o)
+  return async (args) => {
+    const r = await answer(args)
+    if (o.style !== 'campaign' || ['harmful', 'all_models_failed'].includes(r.reason)) return r
+    const closing = fixedText('closingLine', r.language ?? 'en')
+    assert.ok(r.answer.endsWith(closing), `ends with the closing line: ${r.answer}`)
+    assert.equal(r.answer.split(closing).length - 1, 1, 'the closing line appears once')
+    return { ...r, answer: stripClosing(r.answer) }
+  }
+}
+
 
 const logger = createLogger({ level: 'silent' })
 const env = (o = {}) => parseEnv({ NODE_ENV: 'test', ...o })
@@ -49,7 +65,7 @@ describe('streamed chat', () => {
     const app = createApp({ env: env(), logger, dbState: () => 'connected', answerQuestion: async () => (calls++, ok), prewritten, metrics })
     const res = await request(app).post('/api/chat').send({ message: 'Security?', preset: 'security' }).expect(200)
     assert.equal(calls, 0)
-    assert.equal(res.body.data.answer, `${fixedText('campaignIntro')} Help is on the way! The ticket will act.`)
+    assert.equal(res.body.data.answer, `${fixedText('campaignIntro')} Help is on the way! The ticket will act. ${fixedText('closingLine')}`)
     assert.equal(res.body.data.audioUrl, undefined, 'no clip when the AI disclosure is added in front')
     const s = await metrics.summary()
     assert.equal(s.models[0].model, 'prewritten')
@@ -58,7 +74,7 @@ describe('streamed chat', () => {
   test('pre-written answers drop a campaign line already used and keep the recorded clip only for the exact text', () => {
     const p = createPrewritten({ data: { answers: { why: { en: { answer: 'Help is on the way! The ticket will act.', sources: [], audioUrl: '/clips/why-en.wav' } } } } })
     const used = p({ id: 'why', history: [{ role: 'assistant', text: 'Help is on the way!' }] })
-    assert.equal(used.answer, 'The ticket will act.')
+    assert.equal(used.answer, `The ticket will act. ${fixedText('closingLine')}`)
     assert.equal(used.audioUrl, null)
     assert.equal(p({ id: 'why', history: [{ role: 'assistant', text: 'Hi' }] }).audioUrl, '/clips/why-en.wav')
     assert.equal(p({ id: 'security' }), null, 'unknown → answered live')
@@ -101,4 +117,9 @@ describe('guarded streaming in the answer pipeline', () => {
     assert.equal(completeSentences('One [S1]. Two is unfin'), 'One [S1].')
     assert.equal(completeSentences('One. [S1] Two!'), 'One. [S1]')
   })
+})
+
+test('pre-written answers: the old "thumbprint" ending is replaced by the closing line in the visitor language', () => {
+  const p = createPrewritten({ data: { answers: { why: { pcm: { answer: 'Dem go act. On election day, put thumbprint inside ADC box!', sources: [] } } } } })
+  assert.equal(p({ id: 'why', language: 'pcm', history: [{ role: 'assistant', text: 'Hi' }] }).answer, 'Dem go act. Vote Atiku–Amaechi ticket come January 16, 2027!')
 })

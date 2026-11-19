@@ -31,6 +31,8 @@ const TEXTS = {
     offTopicCampaign: "I'm here to talk about Atiku and Amaechi and their plans for Nigeria. Ask me about security, jobs, fuel prices, education or farming!",
     // Owner request (2026-11-19): every model (main and backups) failed, or no answer within 15 s.
     busy: "Sorry, a lot of people are asking right now. Please try again in a little while.",
+    // Owner request (2026-11-19): ends every campaign-style answer (added in code, answer.js withClosing).
+    closingLine: "Vote the Atiku–Amaechi ticket come January 16, 2027!",
     unavailable: "Sorry, I can't answer right now. Please try again in a moment.",
     // Not in the brief: reply to abusive or hateful messages (security-plan §4 rule 7).
     harmful: "I can't help with that. I can only explain what the official Atiku–Amaechi 2027 ticket manifesto says.",
@@ -53,6 +55,7 @@ const TEXTS = {
     welcomeCampaign: "Hello! Na AA Talking Box, di AI helper for Atiku–Amaechi campaign. Ask me wetin Atiku and Amaechi go do for Nigeria. You fit talk or type!",
     offTopicCampaign: "I dey here to talk about Atiku and Amaechi and dia plan for Nigeria. Ask me about security, work, fuel price, education or farming!",
     busy: "Sorry, plenty people dey ask now. Abeg try again small time.",
+    closingLine: "Vote Atiku–Amaechi ticket come January 16, 2027!",
     unavailable: 'Sorry, I no fit answer now. Abeg try again small time.',
     harmful: 'I no fit help with dat one. Na only wetin di official Atiku–Amaechi 2027 ticket manifesto talk I fit explain.',
   },
@@ -76,6 +79,7 @@ const TEXTS = {
     welcomeCampaign: "Sannu! Ni ne AA Talking Box, mataimakin AI na yaƙin neman zaɓen Atiku da Amaechi. Tambaye ni abin da Atiku da Amaechi za su yi wa Najeriya. Kana iya magana ko rubutu!",
     offTopicCampaign: "Ina nan ne don magana game da Atiku da Amaechi da shirinsu ga Najeriya. Tambaye ni game da tsaro, ayyukan yi, farashin man fetur, ilimi ko noma!",
     busy: "Yi haƙuri, mutane da yawa suna tambaya yanzu. Don Allah a sake gwadawa nan ba da jimawa ba.",
+    closingLine: "Ku zaɓi tikitin Atiku da Amaechi a ranar 16 ga Janairu, 2027!",
     unavailable: 'Yi haƙuri, ba zan iya amsawa yanzu ba. Don Allah ka sake gwadawa nan ba da jimawa ba.',
     harmful: 'Ba zan iya taimakawa da wannan ba. Abin da kundin manufofi na hukuma na takarar Atiku da Amaechi ta 2027 ya ce kawai zan iya bayyanawa.',
   },
@@ -99,6 +103,7 @@ const TEXTS = {
     welcomeCampaign: "Ẹ n lẹ! Èmi ni AA Talking Box, olùrànlọ́wọ́ AI fún ìpolongo Atiku àti Amaechi. Ẹ bi mí ohun tí Atiku àti Amaechi yóò ṣe fún Nàìjíríà. Ẹ lè sọ̀rọ̀ tàbí kọ ọ́!",
     offTopicCampaign: "Mo wà níbí láti sọ̀rọ̀ nípa Atiku àti Amaechi àti ètò wọn fún Nàìjíríà. Ẹ bi mí nípa ààbò, iṣẹ́, owó epo, ẹ̀kọ́ tàbí iṣẹ́ àgbẹ̀!",
     busy: "Ẹ má bínú, ọ̀pọ̀ ènìyàn ló ń béèrè báyìí. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.",
+    closingLine: "Ẹ dìbò fún tíkẹ́ẹ̀tì Atiku àti Amaechi ní ọjọ́ 16 oṣù Ṣẹ́rẹ́, ọdún 2027!",
     unavailable: 'Ẹ má bínú, mi ò lè dáhùn báyìí. Ẹ jọ̀ọ́, ẹ tún gbìyànjú láìpẹ́.',
     harmful: 'Mi ò lè ṣèrànwọ́ pẹ̀lú ìyẹn. Ohun tí manifesto ti òṣìṣẹ́ fún ìdíje Atiku àti Amaechi ti ọdún 2027 sọ nìkan ni mo lè ṣàlàyé.',
   },
@@ -122,6 +127,7 @@ const TEXTS = {
     welcomeCampaign: "Ndewo! Abụ m AA Talking Box, onye enyemaka AI maka mkpọsa Atiku na Amaechi. Jụọ m ihe Atiku na Amaechi ga-emere Naịjirịa. Ị nwere ike ikwu okwu ma ọ bụ dee ya!",
     offTopicCampaign: "Anọ m ebe a ikwu maka Atiku na Amaechi na atụmatụ ha maka Naịjirịa. Jụọ m maka nchekwa, ọrụ, ọnụahịa mmanụ ụgbọala, agụmakwụkwọ ma ọ bụ ọrụ ugbo!",
     busy: "Ndo, ọtụtụ mmadụ na-ajụ ajụjụ ugbu a. Biko nwaa ọzọ n’oge na-adịghị anya.",
+    closingLine: "Votụ tiketi Atiku na Amaechi na Jenụwarị 16, 2027!",
     unavailable: 'Ndo, enweghị m ike ịza ugbu a. Biko nwaa ọzọ n’oge na-adịghị anya.',
     harmful: 'Enweghị m ike inye aka n’ihe ahụ. Naanị ihe manifesto nke Atiku na Amaechi maka ntuli aka 2027 kwuru ka m nwere ike ịkọwa.',
   },

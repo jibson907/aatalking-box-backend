@@ -7,6 +7,7 @@ import { systemInstruction, campaignInstruction, buildContents, translationInstr
 import { asksForDetail, guardResponse, slogansIn, wantsLongAnswer, wordLimit, wordsToDigits } from './responseGuard.js'
 import { fixedText } from './fixedTexts.js'
 import { createProfileAnswerer, loadOfflineProfiles } from './profile.js'
+import { createCampaignBrief } from './campaignBrief.js'
 
 const FIXED_FOR_SCOPE = { off_topic: 'offTopic', harmful: 'harmful', greeting: 'welcome', identity: 'identity' }
 const CAMPAIGN_FIXED = { ...FIXED_FOR_SCOPE, off_topic: 'offTopicCampaign', greeting: 'welcomeCampaign' }
@@ -56,15 +57,16 @@ const toSource = (e) => ({
 /**
  * @param {{ gemini, retrieve, logger }} deps  retrieve(question, { topic }) → evidence[] (approved, classes A–D only)
  */
-export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }), sourceStatus = async () => ({ joint: false, party: false }), style = 'neutral' }) {
+export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }), sourceStatus = async () => ({ joint: false, party: false }), style = 'neutral', brief = null }) {
   const campaign = style === 'campaign'
+  const campaignBrief = campaign ? (brief ?? createCampaignBrief()) : null
   const classifyWith = (ctx) => (q) => gemini.classify(q, { instruction: CLASSIFIER_INSTRUCTION, schema: CLASSIFIER_SCHEMA, signal: ctx.signal, trace: ctx.trace })
 
   /** Translates a checked English answer; null if the translation fails or does not pass checkTranslation. */
   async function translated(text, language, ctx = {}) {
     try {
       const r = await gemini.translate({ systemInstruction: translationInstruction(language), text, signal: ctx.signal, trace: ctx.trace })
-      const problem = checkTranslation(text, r.text)
+      const problem = checkTranslation(text, r.text, language)
       if (!problem) return r.text.trim()
       logger?.warn({ problem, language }, 'translation rejected; answering in English')
     } catch (err) {
@@ -78,9 +80,26 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
    * call (which model answered, time to first word, total time, attempts). onText: receives the visible answer so
    * far while it is being written; only text that has passed the response guard is ever passed on.
    */
-  return async function answerQuestion({ question, language = 'en', topic = null, history = [], signal = null, trace = null, onText = null }) {
+  /**
+   * Owner request 2026-11-19: in the campaign style EVERY answer ends with the closing line, in the visitor's
+   * language, added here so it is never missed (and never twice: one the model wrote is removed first). Not after a
+   * refusal of a harmful question, and not after the "busy" message.
+   */
+  return async function answerQuestion(args) {
+    const r = await answerCore(args)
+    if (!campaign || NO_CLOSING.has(r.reason)) return r
+    return { ...r, answer: withClosing(r.answer, r.language ?? 'en') }
+  }
+
+  async function answerCore({ question, language = 'en', topic = null, history = [], signal = null, trace = null, onText = null }) {
     const ctx = { signal, trace, onText: null }
     const guard = await scopeGuard(question, { classify: classifyWith(ctx), topicHint: topic })
+    // Campaign style: a question that plainly matches a plan topic ("My pikin no fit pay school fees") is in scope
+    // even if the AI classifier said off-topic (found 2026-11-19). Off-topic decisions made by the fixed rules stay.
+    if (campaign && guard.scope === 'off_topic' && guard.by === 'classifier' && campaignBrief.select(`${guard.english ?? ''} ${question}`).length) {
+      guard.scope = 'in_scope'
+      guard.topic = topic ?? null
+    }
     // Phase 8: the answer language is the selected one, or the language the visitor wrote in (D54).
     const answerLanguage = chooseLanguage(language, guard.language)
     const fixed = (key, scope, extra = {}) => ({ answer: fixedText(key, answerLanguage), scope, grounded: false, sources: [], language: answerLanguage, ...extra })
@@ -111,7 +130,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     // record (plus any related approved statements), under 80 words. The full profile answer below is the fallback.
     if (campaign && guard.scope === 'profile') {
       const related = (await retrieve(retrievalQuery(englishQuestion, history), {})).filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 4)
-      const ev = withBackground(related.map((e, i) => ({ ...e, id: `S${i + 1}` })))
+      const ev = withBackground(tag([...related, ...campaignBrief.select(`${englishQuestion} ${question}`, { topic: guard.topic })]))
       let r = await generate({ instruction: campaignInstruction('en', { usedSlogans }), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
       if (r.blocked) r = await generate({ instruction: systemInstruction('en'), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
       if (r.busy) return busy()
@@ -153,6 +172,8 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
 
     // Owner request (2026-11-19): campaign style. Same evidence and checks; proud campaign voice; the candidates'
     // verified public record is citable background; questions the plan doesn't cover pivot to a real promise.
+    // Owner request 2026-11-19: the campaign brief's matching topics join the approved evidence (citable, checked).
+    evidence = tag([...evidence, ...campaignBrief.select(`${englishQuestion} ${question}`, { topic: guard.topic })])
     if (evidence.length) {
       evidence = withBackground(evidence)
       let r = await generate({ instruction: campaignInstruction('en', { usedSlogans }), evidence, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
@@ -164,7 +185,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     }
     // Not covered (or nothing safe was left): answer positively with one promise from the ticket's top priorities.
     const pivotFound = await retrieve(PIVOT_QUERY, {})
-    const pivotEvidence = withBackground(pivotFound.filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 6).map((e, i) => ({ ...e, id: `S${i + 1}` })))
+    const pivotEvidence = withBackground(tag([...pivotFound.filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 4), ...campaignBrief.priorities()]))
     const p = await generate({ instruction: campaignInstruction('en', { pivot: true, usedSlogans }), evidence: pivotEvidence, question: englishQuestion, history, options: { ...options, maxWords: 55 }, ctx, before: [intro && 'campaignIntro', 'campaignPivotLead'] })
     if (p.busy) return busy()
     if (!p.error && p.checked.ok) return finish({ checked: p.checked, evidence: pivotEvidence, answerLanguage, intro, lead: 'campaignPivotLead', reason: 'pivot', ctx })
@@ -182,7 +203,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     const prefix = before.filter(Boolean).map((k) => fixedText(k, 'en'))
     const onRaw = ctx.onText
       ? (text) => {
-          const complete = completeSentences(text)
+          const complete = stripClosing(completeSentences(text))
           if (!complete) return
           const partial = guardResponse(complete, evidence, { language: 'en', ...options })
           if (partial.ok) ctx.onText([...prefix, partial.text].join(' '))
@@ -194,7 +215,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       logger?.error({ err: { name: err.name, code: err.code, status: err.status } }, 'AI answer failed')
       return { error: true, busy: true }
     }
-    const checked = guardResponse(raw.text, evidence, { language: 'en', ...options })
+    const checked = guardResponse(options.campaign ? stripClosing(raw.text) : raw.text, evidence, { language: 'en', ...options })
     if (checked.issues.length) logger?.warn({ issues: checked.issues, finishReason: raw.finishReason, safety: raw.safety }, 'response guard adjusted the answer')
     return { checked, blocked: raw.finishReason === 'SAFETY' }
   }
@@ -214,11 +235,31 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       answer: parts.filter(Boolean).join(' '),
       scope: 'in_scope',
       grounded: true,
-      sources: cited.flatMap((e) => (e.sourceClass === 'BG' ? e.publicSources : [toSource(e)])),
+      sources: [...new Map(cited.flatMap((e) => (['BG', 'CB'].includes(e.sourceClass) ? e.publicSources : [toSource(e)])).map((s) => [`${s.title}|${s.url}`, s])).values()],
       language: outLanguage,
       reason: outLanguage === answerLanguage ? reason : `${reason}_in_english`,
     }
   }
+}
+
+/** Evidence ids S1..Sn in order. */
+const tag = (items) => items.map((e, i) => ({ ...e, id: `S${i + 1}` }))
+
+// No closing line after a refusal of a harmful question or the "busy" message.
+const NO_CLOSING = new Set(['harmful', 'all_models_failed', 'deadline'])
+// A sentence that is a vote call for the election date, in any of the five languages.
+const CLOSING_SENTENCE = /(vote|dìbò|dibo|zaɓi|zabi|votu|vootu|tozie|ticket|tikiti|tiketi|tíkẹ́ẹ̀tì)[^.!?]*\b2027\b|\b2027\b[^.!?]*(vote|dìbò|zaɓi|votu|vootu)/i
+
+/** Removes any vote-call sentence for the election date (the code adds the one closing line itself). */
+export function stripClosing(text) {
+  const parts = String(text ?? '').split(/(?<=[.!?])\s+/)
+  return parts.filter((s) => !CLOSING_SENTENCE.test(s.replace(/\[S\d+\]/g, ''))).join(' ').trim()
+}
+
+/** The answer followed by the closing line in its language, exactly once. */
+export function withClosing(text, language = 'en') {
+  const body = stripClosing(text)
+  return [body, fixedText('closingLine', language)].filter(Boolean).join(' ')
 }
 
 /** The text up to the last complete sentence (with its citations), or '' while the first sentence is unfinished. */
@@ -282,7 +323,7 @@ const numberSet = (s) => new Set((String(s).match(NUMBER_TOKEN) ?? []).map((n) =
  * Checks a translation of an already-checked English answer. Returns a problem name, or null if it is usable.
  * Numbers must match exactly (none lost, none added); no citation markers, refusals or wildly different length.
  */
-export function checkTranslation(englishText, translation) {
+export function checkTranslation(englishText, translation, language = null) {
   const english = wordsToDigits(englishText)
   const t = String(translation ?? '').trim()
   if (!t) return 'empty'
@@ -292,5 +333,11 @@ export function checkTranslation(englishText, translation) {
   const a = numberSet(english)
   const b = numberSet(t)
   if (a.size !== b.size || [...a].some((n) => !b.has(n))) return 'numbers_changed'
+  // Pidgin: a translation with more negations than the English may have reversed a statement (found 2026-11-19:
+  // "Amaechi oversaw the rail lines" became "E no be say e dey oversee…"). The checked English is used instead.
+  if (language === 'pcm' && count(PCM_NEGATION, t) > count(EN_NEGATION, english)) return 'negation_added'
   return null
 }
+const EN_NEGATION = /\b(no|not|never|none|nobody|nothing|cannot|without)\b|n['’]t\b/gi
+const PCM_NEGATION = /\b(no|not|never|neva|nobody|nothing|without)\b/gi
+const count = (re, text) => (String(text).match(re) ?? []).length

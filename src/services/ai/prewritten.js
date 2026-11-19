@@ -7,9 +7,10 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { fixedText } from './fixedTexts.js'
-import { slogansIn } from './responseGuard.js'
+import { OLD_VOTE_LINE, slogansIn } from './responseGuard.js'
+import { withClosing } from './answer.js'
 
-export const PRESET_IDS = ['security', 'subsidy', 'education', 'agriculture', 'why']
+export const PRESET_IDS = ['security', 'subsidy', 'education', 'agriculture', 'health', 'infrastructure', 'why']
 export const PREWRITTEN_FILE = fileURLToPath(new URL('../../data/prewritten-answers.json', import.meta.url))
 
 export function loadPrewritten(file = PREWRITTEN_FILE) {
@@ -34,17 +35,20 @@ export function createPrewritten({ data = loadPrewritten(), campaign = true } = 
     const outLanguage = entry[language] ? language : 'en'
     const used = new Set(history.filter((m) => m.role === 'assistant').flatMap((m) => slogansIn(m.text)))
     const sentences = version.answer.split(/(?<=[.!?])\s+/)
-    const kept = sentences.filter((s) => !slogansIn(s).some((x) => used.has(x)))
+    // Campaign lines already used are left out; so is the old "thumbprint" ending (the closing line replaces it).
+    const kept = sentences.filter((s) => !slogansIn(s).some((x) => used.has(x)) && !OLD_VOTE_LINE.test(s))
     const intro = campaign && !history.some((m) => m.role === 'assistant')
     const changed = kept.length !== sentences.length
     return {
-      answer: [intro ? fixedText('campaignIntro', outLanguage) : null, kept.join(' ')].filter(Boolean).join(' '),
+      // Campaign style: the closing line ends every answer, as for live answers (owner request 2026-11-19).
+      answer: ((body) => (campaign ? withClosing(body, outLanguage) : body))([intro ? fixedText('campaignIntro', outLanguage) : null, kept.join(' ')].filter(Boolean).join(' ')),
       scope: 'in_scope',
       grounded: true,
       sources: version.sources ?? [],
       language: outLanguage,
       reason: 'prewritten',
-      // A pre-recorded clip only when the text is exactly the recorded one (no disclosure, no line removed).
+      // A pre-recorded clip only when the text is exactly the recorded one (no disclosure, no line removed);
+      // clips are recorded with the closing line at the end.
       audioUrl: !intro && !changed ? (version.audioUrl ?? null) : null,
     }
   }
