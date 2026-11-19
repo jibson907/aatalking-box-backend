@@ -21,10 +21,10 @@ const manifesto = (over = {}) =>
   new Manifesto({ title: 'Test document', issuingOrganisation: 'Test org', documentType: 'joint_manifesto', ...over })
 
 describe('collections', () => {
-  test('9 collections with the documented names', () => {
+  test('10 collections with the documented names (answerMetrics added 2026-11-19)', () => {
     assert.deepEqual(
       ALL_MODELS.map((m) => m.collection.collectionName).sort(),
-      ['adminUsers', 'auditLogs', 'chunks', 'conversations', 'manifestoSections', 'manifestos', 'messages', 'policies', 'researchSources'],
+      ['adminUsers', 'answerMetrics', 'auditLogs', 'chunks', 'conversations', 'manifestoSections', 'manifestos', 'messages', 'policies', 'researchSources'],
     )
   })
 })
@@ -140,10 +140,10 @@ describe('visitor data (privacy)', () => {
     assert.ok((await errorsOf(new Message({ conversationId: id(), role: 'assistant', expiresAt, text: 'x'.repeat(4001) }))).text)
   })
 
-  test('conversations, messages and audit logs have TTL indexes on expiresAt; nothing else expires', () => {
+  test('conversations, messages, audit logs and answer metrics have TTL indexes on expiresAt; nothing else expires', () => {
     for (const Model of ALL_MODELS) {
       const ttl = Model.schema.indexes().filter(([, opts]) => opts.expireAfterSeconds !== undefined)
-      const expected = ['Conversation', 'Message', 'AuditLog'].includes(Model.modelName)
+      const expected = ['Conversation', 'Message', 'AuditLog', 'AnswerMetric'].includes(Model.modelName)
       assert.equal(ttl.length, expected ? 1 : 0, Model.modelName)
       if (expected) assert.deepEqual(ttl[0][0], { expiresAt: 1 })
     }

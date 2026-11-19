@@ -1,4 +1,4 @@
-// `npm run db:init`: creates the 9 collections and their indexes (including the TTL indexes) in the
+// `npm run db:init`: creates the 10 collections and their indexes (including the TTL indexes) in the
 // configured database, then lists what exists. Safe to run again. It inserts NO data: the knowledge
 // base is filled only with verified content in Phase 6. Prints nothing secret.
 import mongoose from 'mongoose'

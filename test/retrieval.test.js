@@ -100,8 +100,26 @@ describe('response guard: each sentence is checked against what it cites (Phase 
     assert.ok(none.issues.includes('only_absence'))
     const mixed = guardResponse('He promised to restore targeted subsidy [S1]. The details of farm roads are not specified [S2].', ev)
     assert.deepEqual(mixed.citedIds, ['S1'])
-    assert.equal(mixed.text, 'Atiku Abubakar promised to restore targeted subsidy. The details of farm roads are not specified.')
+    // Owner request 2026-11-18: not asked about → the remark about what is missing is left out.
+    assert.equal(mixed.text, 'Atiku Abubakar promised to restore targeted subsidy.')
+    assert.ok(mixed.issues.includes('unrequested_gap'))
     assert.deepEqual(guardResponse('He promised to restore targeted subsidy but did not specify the cost [S1].', ev).citedIds, ['S1'])
+  })
+
+  test('owner request 2026-11-18: "the campaign hasn\'t said…" only when the visitor asked about that detail', async () => {
+    const { asksForDetail } = await import('../src/services/ai/responseGuard.js')
+    const gap = 'Atiku promised to restore targeted subsidy [S1]. The campaign hasn\'t said how it would be funded [S1].'
+    assert.equal(guardResponse(gap, ev).text, 'Atiku promised to restore targeted subsidy.')
+    assert.equal(guardResponse(gap, ev, { detailAsked: true }).text, "Atiku promised to restore targeted subsidy. The campaign hasn't said how it would be funded.")
+    // A direct "how will they pay?" can be answered honestly from the statements, with their source.
+    const only = guardResponse("The campaign hasn't said how the targeted subsidy would be paid for [S1].", ev, { detailAsked: true })
+    assert.deepEqual([only.ok, only.citedIds], [true, ['S1']])
+    assert.equal(guardResponse("The campaign hasn't said how the targeted subsidy would be paid for [S1].", ev).ok, false)
+    for (const q of ['How will they pay for the subsidy?', 'What will it cost?', 'When will it start?', 'Who will fund the colleges?']) assert.equal(asksForDetail(q), true, q)
+    for (const q of ['What are their plans for security?', 'Will Atiku restore fuel subsidy?', "What is their position on fuel subsidy and the cost of living?"]) assert.equal(asksForDetail(q), false, q)
+    // Seen live: an unrequested remark with "would" inside is still recognised and left out.
+    const live = 'Atiku has promised to strengthen the security architecture [S1]. The details of how community-based approaches would work, along with any timelines and funding sources, are not specified in the documents [S1].'
+    assert.equal(guardResponse(live, [{ ...ev[0], text: 'We will strengthen the security architecture and community-based approaches.' }]).text, 'Atiku has promised to strengthen the security architecture.')
   })
 
   test('a campaign statement is never called a manifesto', () => {
@@ -161,5 +179,34 @@ describe('response guard: every sentence names its speaker (Phase 11)', () => {
   test('left alone when the sentence cites both candidates, or a party document', () => {
     assert.equal(guardResponse('He aimed to reform what schools teach [S1][S2].', [atiku, amaechi]).text, 'He aimed to reform what schools teach.')
     assert.equal(guardResponse('He aimed to reform what schools teach [S1].', [{ ...atiku, sourceClass: 'B' }]).text, 'He aimed to reform what schools teach.')
+  })
+})
+
+describe('spoken answers stay short (owner request 2026-11-18)', () => {
+  test('whole sentences up to about 90 words; sources only from what remains; more when asked', async () => {
+    const { guardResponse, wordLimit } = await import('../src/services/ai/responseGuard.js')
+    const ev = [
+      { id: 'S1', sourceClass: 'C', text: 'We will restore targeted subsidy for fuel refined in Nigeria.', section: 'Subsidy' },
+      { id: 'S2', sourceClass: 'C', text: 'We will expand broadband as essential national infrastructure.', section: 'Broadband' },
+    ]
+    const long = `Atiku has promised to restore targeted subsidy for fuel refined in Nigeria ${'and to restore targeted subsidy '.repeat(14)}[S1]. Atiku has also promised to expand broadband as essential national infrastructure [S2].`
+    const r = guardResponse(long, ev, { maxWords: 90 })
+    assert.ok(!r.text.includes('broadband'))
+    assert.deepEqual(r.citedIds, ['S1'])
+    assert.ok(r.issues.includes('shortened'))
+    assert.equal(guardResponse(long, ev, { maxWords: 180 }).citedIds.length, 2)
+    assert.equal(wordLimit('What are their plans for security?'), 90)
+    assert.equal(wordLimit('Tell me more about their security plans'), 180)
+  })
+})
+
+describe('seen live 2026-11-19', () => {
+  test('"The provided documents do not mention …" is recognised as an unrequested remark and left out', async () => {
+    const { guardResponse } = await import('../src/services/ai/responseGuard.js')
+    const ev = [{ id: 'S1', sourceClass: 'C', commitmentType: 'explicit_promise', text: 'We will restore a targeted production subsidy for fuel refined in Nigeria, with support provided to refineries.', section: 'Subsidy' }]
+    // As live: the source contains "provide", so the sentence passes the citation check and must be caught as a remark.
+    const r = guardResponse('Atiku has promised to restore a targeted production subsidy for fuel refined in Nigeria [S1]. The provided documents do not mention Rotimi Amaechi [S1].', ev)
+    assert.equal(r.text, 'Atiku has promised to restore a targeted production subsidy for fuel refined in Nigeria.')
+    assert.ok(r.issues.includes('unrequested_gap'))
   })
 })

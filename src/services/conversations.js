@@ -17,7 +17,7 @@ export function createConversationStore({ enabled, retentionDays, isDbConnected,
         let conv = null
         if (conversationId && Types.ObjectId.isValid(conversationId)) conv = await Conversation.findOne({ _id: conversationId, sessionId })
         if (!conv) conv = await Conversation.create({ sessionId, language, expiresAt: retentionDate(retentionDays) })
-        const recent = await Message.find({ conversationId: conv._id }).sort({ createdAt: -1 }).limit(6).select('role text').lean()
+        const recent = await Message.find({ conversationId: conv._id }).sort({ createdAt: -1 }).limit(20).select('role text').lean()
         return { id: conv._id, history: recent.reverse() }
       } catch (err) {
         logger?.error({ err: { name: err.name, message: err.message } }, 'conversation open failed')
@@ -39,7 +39,9 @@ export function createConversationStore({ enabled, retentionDays, isDbConnected,
             language,
             scope: result.scope,
             grounded: result.grounded,
-            sources: result.sources.map((s) => ({ refType: s.refType, refId: s.refId, title: s.title, page: s.page })),
+            // Only references to approved knowledge items are stored. Public web sources (candidate background) have
+            // no knowledge record; storing them failed validation and silently lost the whole message (fixed 2026-11-19).
+            sources: result.sources.filter((s) => s.refId && s.refType !== 'Web').map((s) => ({ refType: s.refType, refId: s.refId, title: s.title, page: s.page })),
             expiresAt,
           },
         ], { ordered: true })

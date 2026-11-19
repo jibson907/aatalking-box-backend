@@ -3,23 +3,23 @@
 // Fixed texts are used for greetings, identity, off-topic, harmful and not-found cases, and when the AI fails.
 
 import { scopeGuard, CLASSIFIER_INSTRUCTION, CLASSIFIER_SCHEMA } from './scopeGuard.js'
-import { systemInstruction, buildContents, translationInstruction } from './prompt.js'
-import { guardResponse, wordsToDigits } from './responseGuard.js'
+import { systemInstruction, campaignInstruction, buildContents, translationInstruction } from './prompt.js'
+import { asksForDetail, guardResponse, slogansIn, wantsLongAnswer, wordLimit, wordsToDigits } from './responseGuard.js'
 import { fixedText } from './fixedTexts.js'
-import { createProfileAnswerer } from './profile.js'
+import { createProfileAnswerer, loadOfflineProfiles } from './profile.js'
 
 const FIXED_FOR_SCOPE = { off_topic: 'offTopic', harmful: 'harmful', greeting: 'welcome', identity: 'identity' }
+const CAMPAIGN_FIXED = { ...FIXED_FOR_SCOPE, off_topic: 'offTopicCampaign', greeting: 'welcomeCampaign' }
 const API_SCOPE = { off_topic: 'off_topic', harmful: 'off_topic', greeting: 'in_scope', identity: 'in_scope' }
 
-/** Fixed note on where the answer comes from, chosen from the classes actually cited (none when the joint manifesto is cited). */
-export function provenanceNote(cited, language) {
-  const classes = new Set(cited.map((e) => e.sourceClass))
-  if (classes.has('A')) return null
-  const party = classes.has('B')
-  const campaign = classes.has('C') || classes.has('D')
-  if (party && campaign) return fixedText('provenancePartyAndCampaign', language)
-  if (party) return fixedText('provenanceParty', language)
-  return fixedText('provenanceCampaign', language)
+/**
+ * "Is there a joint manifesto?" is answered transparently from what is actually approved (owner request
+ * 2026-11-18): `sources` = { joint, party } (class A / class B documents approved). Updates itself when a joint
+ * manifesto is approved.
+ */
+export function manifestoStatusKey({ joint = false, party = false } = {}) {
+  if (joint) return 'manifestoStatusJoint'
+  return party ? 'manifestoStatusParty' : 'manifestoStatusNone'
 }
 
 /**
@@ -56,13 +56,14 @@ const toSource = (e) => ({
 /**
  * @param {{ gemini, retrieve, logger }} deps  retrieve(question, { topic }) → evidence[] (approved, classes A–D only)
  */
-export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }) }) {
-  const classify = (q) => gemini.classify(q, { instruction: CLASSIFIER_INSTRUCTION, schema: CLASSIFIER_SCHEMA })
+export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }), sourceStatus = async () => ({ joint: false, party: false }), style = 'neutral' }) {
+  const campaign = style === 'campaign'
+  const classifyWith = (ctx) => (q) => gemini.classify(q, { instruction: CLASSIFIER_INSTRUCTION, schema: CLASSIFIER_SCHEMA, signal: ctx.signal, trace: ctx.trace })
 
   /** Translates a checked English answer; null if the translation fails or does not pass checkTranslation. */
-  async function translated(text, language) {
+  async function translated(text, language, ctx = {}) {
     try {
-      const r = await gemini.translate({ systemInstruction: translationInstruction(language), text })
+      const r = await gemini.translate({ systemInstruction: translationInstruction(language), text, signal: ctx.signal, trace: ctx.trace })
       const problem = checkTranslation(text, r.text)
       if (!problem) return r.text.trim()
       logger?.warn({ problem, language }, 'translation rejected; answering in English')
@@ -72,16 +73,50 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     return null
   }
 
-  return async function answerQuestion({ question, language = 'en', topic = null, history = [] }) {
-    const guard = await scopeGuard(question, { classify, topicHint: topic })
+  /**
+   * signal: the answer deadline (the route cancels everything when it passes). trace: receives one record per model
+   * call (which model answered, time to first word, total time, attempts). onText: receives the visible answer so
+   * far while it is being written; only text that has passed the response guard is ever passed on.
+   */
+  return async function answerQuestion({ question, language = 'en', topic = null, history = [], signal = null, trace = null, onText = null }) {
+    const ctx = { signal, trace, onText: null }
+    const guard = await scopeGuard(question, { classify: classifyWith(ctx), topicHint: topic })
     // Phase 8: the answer language is the selected one, or the language the visitor wrote in (D54).
     const answerLanguage = chooseLanguage(language, guard.language)
     const fixed = (key, scope, extra = {}) => ({ answer: fixedText(key, answerLanguage), scope, grounded: false, sources: [], language: answerLanguage, ...extra })
-    if (FIXED_FOR_SCOPE[guard.scope]) return fixed(FIXED_FOR_SCOPE[guard.scope], API_SCOPE[guard.scope], { reason: guard.scope })
+    const busy = () => fixed('busy', 'in_scope', { reason: 'all_models_failed' })
+    const fixedKey = (campaign ? CAMPAIGN_FIXED : FIXED_FOR_SCOPE)[guard.scope]
+    if (fixedKey) {
+      const r = fixed(fixedKey, API_SCOPE[guard.scope], { reason: guard.scope })
+      // Campaign style: the AI disclosure starts every conversation (the welcome and identity texts already include it).
+      const disclose = campaign && ['off_topic', 'harmful'].includes(guard.scope) && !history.some((m) => m.role === 'assistant')
+      return disclose ? { ...r, answer: `${fixedText('campaignIntro', answerLanguage)} ${r.answer}` } : r
+    }
+    if (guard.scope === 'manifesto_status') {
+      const status = await sourceStatus().catch(() => ({ joint: false, party: false }))
+      return fixed(manifestoStatusKey(status), 'in_scope', { reason: 'manifesto_status' })
+    }
 
     // The answer is written and checked in English, against English evidence (D55); a question in another
     // language is searched and answered through the classifier's English rendering of it.
     const englishQuestion = guard.language && guard.language !== 'en' && guard.english ? guard.english : question
+    if (answerLanguage === 'en' && onText) ctx.onText = liveText(onText)
+
+    // Campaign style settings (owner request 2026-11-19).
+    const usedSlogans = [...new Set(history.filter((m) => m.role === 'assistant').flatMap((m) => slogansIn(m.text)))]
+    const options = { campaign: true, usedSlogans, maxWords: wantsLongAnswer(englishQuestion) ? 160 : 80 }
+    const intro = !history.some((m) => m.role === 'assistant') // AI disclosure at the start of each conversation
+
+    // Campaign style: questions about the candidates are answered in the campaign voice from their verified public
+    // record (plus any related approved statements), under 80 words. The full profile answer below is the fallback.
+    if (campaign && guard.scope === 'profile') {
+      const related = (await retrieve(retrievalQuery(englishQuestion, history), {})).filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 4)
+      const ev = withBackground(related.map((e, i) => ({ ...e, id: `S${i + 1}` })))
+      let r = await generate({ instruction: campaignInstruction('en', { usedSlogans }), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
+      if (r.blocked) r = await generate({ instruction: systemInstruction('en'), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
+      if (r.busy) return busy()
+      if (!r.error && r.checked.ok) return finish({ checked: r.checked, evidence: ev, answerLanguage, intro, reason: 'background', ctx })
+    }
 
     // Owner request (2026-11-16): background on the two candidates, from public sources, never "couldn't find".
     if (guard.scope === 'profile') {
@@ -89,11 +124,11 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       let text = p.text
       let outLanguage = 'en'
       if (answerLanguage !== 'en') {
-        const t = await translated(p.text, answerLanguage)
+        const t = await translated(p.text, answerLanguage, ctx)
         if (t) (text = t), (outLanguage = answerLanguage)
       }
       return {
-        answer: `${fixedText('provenanceBackground', outLanguage)} ${text}`,
+        answer: [campaign && !history.some((m) => m.role === 'assistant') ? fixedText('campaignIntro', outLanguage) : null, fixedText(campaign ? 'campaignBackgroundLead' : 'provenanceBackground', outLanguage), text].filter(Boolean).join(' '),
         scope: 'in_scope',
         grounded: true,
         sources: p.sources.map((s) => ({ statementType: null, label: 'Public source', channel: s.channel ?? null, title: s.title, issuingOrganisation: null, sourceClass: null, section: null, page: null, publicationDate: null, url: s.url, refType: 'Web', refId: null })),
@@ -106,39 +141,127 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     // Evidence is tagged S1..Sn; only approved, officially sourced (A–D) items ever reach this point.
     // A tapped card's topic restricts the search; the classifier's topic guess only ranks matching items higher.
     const found = await retrieve(retrievalQuery(englishQuestion, history), { topic: topic ? guard.topic : null, preferTopic: guard.topic })
-    const evidence = found.filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 6).map((e, i) => ({ ...e, id: `S${i + 1}` }))
-    if (!evidence.length) return fixed('notFound', 'not_found', { reason: 'no_evidence' })
+    let evidence = found.filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 6).map((e, i) => ({ ...e, id: `S${i + 1}` }))
 
-    let raw
-    try {
-      raw = await gemini.answer({ systemInstruction: systemInstruction('en'), contents: buildContents({ question: englishQuestion, evidence, history }) })
-    } catch (err) {
-      logger?.error({ err: { name: err.name, code: err.code, status: err.status } }, 'AI answer failed')
-      return fixed('unavailable', 'in_scope', { reason: 'ai_error' })
+    if (!campaign) {
+      if (!evidence.length) return fixed('notFound', 'not_found', { reason: 'no_evidence' })
+      const r = await generate({ instruction: systemInstruction('en'), evidence, question: englishQuestion, history, options: { detailAsked: asksForDetail(englishQuestion), maxWords: wordLimit(englishQuestion) }, ctx })
+      if (r.error) return busy()
+      if (!r.checked.ok) return fixed('notFound', 'not_found', { reason: r.checked.issues.at(-1) })
+      return finish({ checked: r.checked, evidence, answerLanguage, ctx })
     }
 
-    const checked = guardResponse(raw.text, evidence, { language: 'en' })
-    if (checked.issues.length) logger?.warn({ issues: checked.issues, finishReason: raw.finishReason }, 'response guard adjusted the answer')
-    if (!checked.ok) return fixed('notFound', 'not_found', { reason: checked.issues.at(-1) })
+    // Owner request (2026-11-19): campaign style. Same evidence and checks; proud campaign voice; the candidates'
+    // verified public record is citable background; questions the plan doesn't cover pivot to a real promise.
+    if (evidence.length) {
+      evidence = withBackground(evidence)
+      let r = await generate({ instruction: campaignInstruction('en', { usedSlogans }), evidence, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
+      // Gemini's safety filter is set to its strictest level and blocks some campaign-voice answers (mostly about
+      // security). Then retry once in the calm factual register, still checked by the campaign guard.
+      if (r.blocked) r = await generate({ instruction: systemInstruction('en'), evidence, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
+      if (r.error) return busy()
+      if (r.checked.ok) return finish({ checked: r.checked, evidence, answerLanguage, intro, ctx })
+    }
+    // Not covered (or nothing safe was left): answer positively with one promise from the ticket's top priorities.
+    const pivotFound = await retrieve(PIVOT_QUERY, {})
+    const pivotEvidence = withBackground(pivotFound.filter((e) => ['A', 'B', 'C', 'D'].includes(e.sourceClass)).slice(0, 6).map((e, i) => ({ ...e, id: `S${i + 1}` })))
+    const p = await generate({ instruction: campaignInstruction('en', { pivot: true, usedSlogans }), evidence: pivotEvidence, question: englishQuestion, history, options: { ...options, maxWords: 55 }, ctx, before: [intro && 'campaignIntro', 'campaignPivotLead'] })
+    if (p.busy) return busy()
+    if (!p.error && p.checked.ok) return finish({ checked: p.checked, evidence: pivotEvidence, answerLanguage, intro, lead: 'campaignPivotLead', reason: 'pivot', ctx })
+    const t = fixed('notFoundCampaign', 'not_found', { reason: 'not_covered' })
+    return intro ? { ...t, answer: `${fixedText('campaignIntro', answerLanguage)} ${t.answer}` } : t
+  }
 
+  /**
+   * One model call (main model, or a backup through the model router) plus the response guard. While the model
+   * writes, each completed sentence is checked and only the checked text is shown (ctx.onText), after the fixed
+   * texts in `before` (AI disclosure, pivot lead).
+   */
+  async function generate({ instruction, evidence, question, history, options, ctx = {}, before = [] }) {
+    let raw
+    const prefix = before.filter(Boolean).map((k) => fixedText(k, 'en'))
+    const onRaw = ctx.onText
+      ? (text) => {
+          const complete = completeSentences(text)
+          if (!complete) return
+          const partial = guardResponse(complete, evidence, { language: 'en', ...options })
+          if (partial.ok) ctx.onText([...prefix, partial.text].join(' '))
+        }
+      : undefined
+    try {
+      raw = await gemini.answer({ systemInstruction: instruction, contents: buildContents({ question, evidence, history }), signal: ctx.signal, trace: ctx.trace, onText: onRaw })
+    } catch (err) {
+      logger?.error({ err: { name: err.name, code: err.code, status: err.status } }, 'AI answer failed')
+      return { error: true, busy: true }
+    }
+    const checked = guardResponse(raw.text, evidence, { language: 'en', ...options })
+    if (checked.issues.length) logger?.warn({ issues: checked.issues, finishReason: raw.finishReason, safety: raw.safety }, 'response guard adjusted the answer')
+    return { checked, blocked: raw.finishReason === 'SAFETY' }
+  }
+
+  /** Translation (if needed), optional fixed lead and AI disclosure, and the sources of what was cited. */
+  async function finish({ checked, evidence, answerLanguage, intro = false, lead = null, reason = 'answered', ctx = {} }) {
     // Translate only what passed the guard. If that fails, the checked English answer is better than none.
     let text = checked.text
     let outLanguage = 'en'
     if (answerLanguage !== 'en') {
-      const t = await translated(checked.text, answerLanguage)
+      const t = await translated(checked.text, answerLanguage, ctx)
       if (t) (text = t), (outLanguage = answerLanguage)
     }
+    const parts = [intro ? fixedText('campaignIntro', outLanguage) : null, lead ? fixedText(lead, outLanguage) : null, text]
     const cited = evidence.filter((e) => checked.citedIds.includes(e.id))
-    const note = provenanceNote(cited, outLanguage)
     return {
-      answer: note ? `${note} ${text}` : text,
+      answer: parts.filter(Boolean).join(' '),
       scope: 'in_scope',
       grounded: true,
-      sources: cited.map(toSource),
+      sources: cited.flatMap((e) => (e.sourceClass === 'BG' ? e.publicSources : [toSource(e)])),
       language: outLanguage,
-      reason: outLanguage === answerLanguage ? 'answered' : 'answered_in_english',
+      reason: outLanguage === answerLanguage ? reason : `${reason}_in_english`,
     }
   }
+}
+
+/** The text up to the last complete sentence (with its citations), or '' while the first sentence is unfinished. */
+export function completeSentences(text) {
+  const s = String(text ?? '')
+  let end = -1
+  for (const m of s.matchAll(/[.!?](?:["'”’)]*)(?:\s*\[S\d+\])*(?=\s+\S)/g)) end = m.index + m[0].length
+  return end > 0 ? s.slice(0, end) : ''
+}
+
+/** Passes on the visible text only when it grows (never re-sends, never shrinks what is already shown). */
+function liveText(onText) {
+  let shown = ''
+  return (text) => {
+    if (text.length > shown.length && text.startsWith(shown)) {
+      shown = text
+      onText(text)
+    }
+  }
+}
+
+/** Search used when a question isn't covered: the ticket's top priorities. */
+const PIVOT_QUERY = 'Atiku and Amaechi main commitments: security, end insecurity, fuel subsidy and the cost of living, young people, jobs and finance'
+
+let BACKGROUND = null
+/**
+ * The candidates' verified public record (backend/src/data/candidate-profiles.json) as one citable evidence item,
+ * so the campaign style can mention Amaechi's experience and still pass every check. Cited → listed as public sources.
+ */
+function withBackground(evidence) {
+  if (!BACKGROUND) {
+    const p = loadOfflineProfiles()
+    BACKGROUND = {
+      sourceClass: 'BG', statementType: 'background', refType: 'Background', refId: null,
+      title: 'Public record of the candidates (background, not a policy promise)',
+      text: `${p.history.text} ${p.achievements.text}`,
+      publicSources: [...new Map([...p.history.sources, ...p.achievements.sources].map((s) => [s.url, s])).values()].map((s) => ({
+        statementType: null, label: 'Public source', channel: s.channel ?? null, title: s.title, issuingOrganisation: null,
+        sourceClass: null, section: null, page: null, publicationDate: null, url: s.url, refType: 'Web', refId: null,
+      })),
+    }
+  }
+  return [...evidence, { ...BACKGROUND, id: `S${evidence.length + 1}` }]
 }
 
 const OTHER_LANGUAGES = ['pcm', 'ha', 'yo', 'ig']

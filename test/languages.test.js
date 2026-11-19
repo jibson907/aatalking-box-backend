@@ -77,7 +77,7 @@ describe('answer language (Phase 8)', () => {
     assert.equal(g.calls.translateText, 'In a campaign statement on 25 August 2026, Atiku Abubakar promised to restore targeted subsidy within 30 days.')
     assert.match(g.calls.translateInstruction, /into Hausa/)
     assert.equal(r.language, 'ha')
-    assert.ok(r.answer.startsWith(fixedText('provenanceCampaign', 'ha')))
+    assert.ok(r.answer.startsWith('A ranar 25 ga Agusta 2026')) // no disclaimer in front (owner request 2026-11-18)
     assert.ok(r.answer.endsWith('cikin kwanaki 30.'))
     assert.equal(r.sources.length, 1)
   })
@@ -87,7 +87,7 @@ describe('answer language (Phase 8)', () => {
       const r = await answerer(g)({ question: 'Atiku zai dawo da tallafi?', language: 'ha' })
       assert.equal(r.language, 'en')
       assert.equal(r.reason, 'answered_in_english')
-      assert.ok(r.answer.startsWith(fixedText('provenanceCampaign', 'en')))
+      assert.ok(r.answer.startsWith('In a campaign statement on 25 August 2026'))
       assert.ok(r.answer.includes('within 30 days'))
     }
   })
@@ -140,7 +140,7 @@ describe('fixed texts in every language', () => {
   test('translations name the AI as an assistant, never as a candidate, and keep the candidates\' names', () => {
     for (const code of ['pcm', 'ha', 'yo', 'ig']) {
       assert.match(fixedText('identity', code), /AI/)
-      for (const k of ['provenanceCampaign', 'provenanceParty']) assert.match(fixedText(k, code), /Atiku/)
+      for (const k of ['manifestoStatusNone', 'manifestoStatusParty', 'manifestoStatusJoint']) assert.match(fixedText(k, code), /Atiku/)
     }
   })
 

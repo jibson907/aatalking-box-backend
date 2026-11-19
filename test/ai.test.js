@@ -4,7 +4,7 @@ import request from 'supertest'
 import { ruleScope, scopeGuard } from '../src/services/ai/scopeGuard.js'
 import { guardResponse } from '../src/services/ai/responseGuard.js'
 import { buildContents, systemInstruction } from '../src/services/ai/prompt.js'
-import { createAnswerer, provenanceNote } from '../src/services/ai/answer.js'
+import { createAnswerer, manifestoStatusKey } from '../src/services/ai/answer.js'
 import { fixedText } from '../src/services/ai/fixedTexts.js'
 import { createGemini } from '../src/services/ai/gemini.js'
 import { createApp } from '../src/app.js'
@@ -104,11 +104,11 @@ describe('prompt', () => {
     assert.match(systemInstruction(), /Never invent/)
   })
 
-  test('follow-ups include at most the last 6 turns', () => {
+  test('follow-ups include at most the last 4 messages (owner request 2026-11-19)', () => {
     const history = Array.from({ length: 10 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', text: `turn ${i}` }))
     const contents = buildContents({ question: 'and funding?', evidence: [], history })
-    assert.equal(contents.length, 7)
-    assert.equal(contents[0].parts[0].text, 'turn 4')
+    assert.equal(contents.length, 5)
+    assert.equal(contents[0].parts[0].text, 'turn 6')
     assert.equal(contents[1].role, 'model')
   })
 })
@@ -158,24 +158,35 @@ describe('answering pipeline', () => {
     assert.equal(r.grounded, false)
   })
 
-  test('AI failure → polite fallback, never an error page', async () => {
+  test('AI failure → the friendly "busy" message, never an error page', async () => {
     const r = await answerer(fakeGemini({ fail: true }))({ question: 'Education?' })
-    assert.equal(r.answer, fixedText('unavailable'))
+    assert.equal(r.answer, fixedText('busy'))
     assert.equal(r.grounded, false)
   })
 
-  test('answers from campaign statements start with a fixed note that no joint manifesto exists (owner Phase 6 update)', async () => {
+  test('owner request 2026-11-18: no disclaimer in front of answers; the source stays in the attribution and the source list', async () => {
     const campaign = [{ refType: 'Chunk', refId: 'c1', sourceClass: 'C', statementType: 'campaign_statement', channel: 'X @atiku', publicationDate: '2026-08-25', title: 'TEST STATEMENT', page: 'post', text: 'I will restore targeted subsidy.' }]
-    const r = await answerer(fakeGemini({ answer: 'In a campaign statement on 25 August 2026, Atiku said he will restore targeted subsidy [S1].' }), campaign)({ question: 'Subsidy?' })
-    assert.ok(r.answer.startsWith(fixedText('provenanceCampaign')))
+    const r = await answerer(fakeGemini({ answer: 'In August, Atiku said he will restore targeted subsidy [S1].' }), campaign)({ question: 'Subsidy?' })
+    assert.equal(r.answer, 'In August, Atiku said he will restore targeted subsidy.')
+    assert.doesNotMatch(r.answer, /has not been published|not from a manifesto/)
     assert.deepEqual([r.sources[0].label, r.sources[0].channel, r.sources[0].statementType], ['Campaign statement', 'X @atiku', 'campaign_statement'])
   })
 
-  test('provenance note depends on the classes cited; none for the joint manifesto', () => {
-    assert.equal(provenanceNote([{ sourceClass: 'A' }, { sourceClass: 'C' }]), null)
-    assert.equal(provenanceNote([{ sourceClass: 'B' }]), fixedText('provenanceParty'))
-    assert.equal(provenanceNote([{ sourceClass: 'B' }, { sourceClass: 'C' }]), fixedText('provenancePartyAndCampaign'))
-    assert.equal(provenanceNote([{ sourceClass: 'D' }]), fixedText('provenanceCampaign'))
+  test('a campaign statement is still never called a manifesto, even without the disclaimer', async () => {
+    const campaign = [{ refType: 'Chunk', refId: 'c1', sourceClass: 'C', statementType: 'campaign_statement', title: 'T', page: 'post', text: 'I will restore targeted subsidy.' }]
+    const r = await answerer(fakeGemini({ answer: 'The joint manifesto says the ticket will restore targeted subsidy [S1].' }), campaign)({ question: 'Subsidy?' })
+    assert.equal(r.answer, fixedText('notFound'))
+  })
+
+  test('"Is there a joint manifesto?" is answered honestly from what is approved', async () => {
+    const g = fakeGemini()
+    const ask = (status) => createAnswerer({ gemini: g, retrieve: async () => [], sourceStatus: async () => status })({ question: 'Is there a joint manifesto?' })
+    assert.equal((await ask({ joint: false, party: false })).answer, fixedText('manifestoStatusNone'))
+    assert.equal((await ask({ joint: false, party: true })).answer, fixedText('manifestoStatusParty'))
+    assert.equal((await ask({ joint: true, party: true })).answer, fixedText('manifestoStatusJoint'))
+    assert.match(fixedText('manifestoStatusNone'), /^Not yet\. An official joint Atiku–Amaechi manifesto has not been published\./)
+    assert.equal(g.calls.answer, 0) // fixed, never generated
+    assert.equal(manifestoStatusKey({}), 'manifestoStatusNone')
   })
 
   test('greeting and identity use fixed texts', async () => {
@@ -243,7 +254,7 @@ describe('POST /api/chat', () => {
   test('returns the documented response shape and an anonymous session id; internal refs are not exposed', async () => {
     const res = await request(app({ answerQuestion: echo() })).post('/api/chat').send({ message: 'Education?', topic: 'education', inputMode: 'voice' }).expect(200)
     assert.match(res.headers['x-session-id'], /^[0-9a-f-]{36}$/)
-    assert.deepEqual(Object.keys(res.body.data).sort(), ['answer', 'conversationId', 'grounded', 'language', 'messageId', 'scope', 'sources'])
+    assert.deepEqual(Object.keys(res.body.data).sort(), ['answer', 'conversationId', 'grounded', 'language', 'messageId', 'metricId', 'scope', 'sources'])
     assert.deepEqual(res.body.data.sources, [{ title: 'T', page: '1', sourceClass: 'A' }])
   })
 
@@ -269,5 +280,71 @@ describe('POST /api/chat', () => {
 
   test('production refuses to start without GEMINI_API_KEY', () => {
     assert.throws(() => parseEnv({ NODE_ENV: 'production', MONGODB_URI: 'mongodb+srv://u:p@c.example/', FRONTEND_URL: 'https://aa.example' }), /GEMINI_API_KEY/)
+  })
+})
+
+describe('campaign answer style (owner request 2026-11-19)', () => {
+  // Answers are taken in order, one per model call (the last one repeats).
+  const seq = (answers) => {
+    const g = fakeGemini()
+    let i = 0
+    g.answer = async ({ systemInstruction: s }) => (g.calls.answer++, (g.calls.lastInstruction = s), { text: answers[Math.min(i++, answers.length - 1)], finishReason: 'STOP' })
+    return g
+  }
+  const campaign = (gemini, evidence = TEST_EVIDENCE) => createAnswerer({ gemini, retrieve: async () => evidence, style: 'campaign' })
+  const said = [{ role: 'user', text: 'Hi' }, { role: 'assistant', text: 'Hello!' }]
+
+  test('AI disclosure at the start of a conversation only', async () => {
+    const g = seq(['Atiku and Amaechi propose to build 500 new technical colleges [S1]. Help is on the way!'])
+    const first = await campaign(g)({ question: 'Education?' })
+    assert.ok(first.answer.startsWith(fixedText('campaignIntro')))
+    assert.match(first.answer, /500 new technical colleges\. Help is on the way!$/)
+    const later = await campaign(g)({ question: 'Education?', history: said })
+    assert.ok(!later.answer.includes(fixedText('campaignIntro')))
+    assert.match(g.calls.lastInstruction, /proud, hopeful, energetic campaign supporter/)
+  })
+
+  test('never mentions sources or missing information, and never attacks other candidates', async () => {
+    const g = seq(['Atiku and Amaechi propose to build 500 new technical colleges [S1]. The documents do not mention the cost [S1]. Unlike Tinubu, they care [S1].'])
+    const r = await campaign(g)({ question: 'Education?', history: said })
+    assert.equal(r.answer, 'Atiku and Amaechi propose to build 500 new technical colleges.')
+  })
+
+  test('a slogan already used in the conversation is not repeated', async () => {
+    const g = seq(['Atiku and Amaechi propose to build 500 new technical colleges [S1]. Help is on the way!'])
+    const r = await campaign(g)({ question: 'Education?', history: [{ role: 'user', text: 'Hi' }, { role: 'assistant', text: 'Help is on the way, my friend!' }] })
+    assert.equal(r.answer, 'Atiku and Amaechi propose to build 500 new technical colleges.')
+    assert.match(g.calls.lastInstruction, /do NOT use again: "help is on the way"/)
+  })
+
+  test('invented promises are still removed', async () => {
+    const g = seq(['Atiku and Amaechi will create 10 million jobs [S1].', 'What I can tell you is this: Atiku and Amaechi propose to build 500 new technical colleges [S1].'])
+    const r = await campaign(g)({ question: 'Jobs?', history: said })
+    assert.doesNotMatch(r.answer, /10 million/)
+    assert.equal(r.reason, 'pivot')
+  })
+
+  test('not covered: positive pivot to a real promise, never "I could not find"', async () => {
+    const g = seq(['What I can tell you is this: Atiku and Amaechi propose to build 500 new technical colleges [S1]. Will you vote ADC?'])
+    let n = 0
+    const retrieve = async () => (n++ === 0 ? [] : TEST_EVIDENCE) // nothing on the topic; the pivot search finds the priorities
+    const r = await createAnswerer({ gemini: g, retrieve, style: 'campaign' })({ question: 'What about space exploration?', history: said })
+    assert.ok(r.answer.startsWith(fixedText('campaignPivotLead')))
+    assert.match(r.answer, /What I can tell you is this: Atiku and Amaechi propose to build 500 new technical colleges\./)
+    assert.doesNotMatch(r.answer, /couldn['’]t find|not (found|covered|specified)|sources?|documents?/i)
+    assert.match(g.calls.lastInstruction, /not covered by the evidence/)
+  })
+
+  test('if even the pivot fails, a positive fixed text (no "not found" wording)', async () => {
+    const r = await createAnswerer({ gemini: seq(['NO_EVIDENCE']), retrieve: async () => [], style: 'campaign' })({ question: 'Space?', history: said })
+    assert.equal(r.answer, fixedText('notFoundCampaign'))
+    assert.doesNotMatch(fixedText('notFoundCampaign'), /couldn['’]t|not found|sources?|documents?/i)
+  })
+
+  test("Amaechi's record comes from the public background and is listed with its public sources", async () => {
+    const g = seq(['Atiku and Amaechi propose to build 500 new technical colleges [S1]. Amaechi served as Governor of Rivers State [S3].'])
+    const r = await campaign(g)({ question: 'Education?', history: said })
+    assert.match(r.answer, /Amaechi served as Governor of Rivers State\.$/)
+    assert.ok(r.sources.some((s) => s.label === 'Public source' && /^https:/.test(s.url)))
   })
 })

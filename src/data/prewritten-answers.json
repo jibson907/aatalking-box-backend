@@ -1,0 +1,829 @@
+{
+  "answers": {
+    "security": {
+      "prompt": "What are Atiku and Amaechi's plans for security?",
+      "generatedAt": "2026-11-19T03:36:19.851Z",
+      "model": "backup1",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi will strengthen the security architecture, improve training, equipment, and welfare, and expand accountable community-based approaches. They promise to treat the protection of life and property as a state responsibility, not a favour. Atiku also aims to end the insecurity haunting our communities. Help is on the way! On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi go strengthen security architecture, improve training, equipment, and welfare, and expand accountable community-based approaches. Dem promise say dem go treat protection of life and property as state responsibility, no be favour. Atiku also aim to end insecurity wey dey haunt our communities. Help don dey road! On election day, put thumbprint inside ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Atiku da Amaechi za su ƙara ƙarfin tsarin tsaro, inganta horarewa, kayan aiki, da alhakin al'umma, kuma za su ƙara hanyoyin al'umma masu amsawa. Sun yi alkawarin da za su daukar kare rayuka da abubuwa a matsayin alhakin gwamnati, ba da alhakin ba. Atiku ma yana nufin ƙare rashin tsaro da ke ɗaukar al'ummominmu. Taimako yana zuwa! A ranar zabe, sanya alamar yatsa a cikin akwatin ADC don Atiku da Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku ati Amaechi yoo mu ilana aabo pọ si, mu ẹkọ, ohun elo, ati iṣẹlẹ dara si, si pẹlu pọ si awọn ọna ti o da lori agbegbe ti o ni iduroṣinṣin. Wọn ṣe ẹtan lati gba idaniloju aabo ayẹ ati ohun-ini gẹgẹbi iṣẹ ti ijọba, kii ṣe ọwọ. Atiku tun fẹ lati dẹkun aabo ti o n fa ebi awọn agbegbe wa. Iṣẹlẹ wa ni ọna! Ni ọjọ idibo, fi ọwọ rẹ sinu ibo ADC fun Atiku ati Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi ga-egbozi usoro nchekwa, gbozi ọmụmụ, ngwaọrụ, na ọnọdụ ndị ọrụ, ma gbasaa ụzọ ndị obodo nke a na-achịkwa nke ọma. Ha akwụkwala ka ha ga-eche nchekwa nke ndụ na ihe onwunwe dị ka ọrụ steeti, ọ bụghị ọrụ onye ọzọ. Atiku na-achọkwa igbochi enweghị nchekwa na-akpata nsogbu n'obodo anyị. Enyemaka na-abịa! N'ụbọchị ọzụzụ, tinye akara aka n'ime ADC maka Atiku na Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "subsidy": {
+      "prompt": "What is Atiku and Amaechi's position on fuel subsidy and the cost of living?",
+      "generatedAt": "2026-11-19T03:36:24.939Z",
+      "model": "backup1",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi plan to restore a targeted production subsidy for fuel refined in Nigeria. This move supports domestic production and reduces pump prices. Atiku promises to put purchasing power back in Nigerians' hands. The ticket proposes shifting support from importation to local refineries to lower fares and food costs. North and South, one team, one Nigeria. Will you join us?",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"On the question of subsidy, my position has not changed…\" (restore targeted subsidy)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Restore a targeted subsidy (not the import system)",
+            "page": "post",
+            "publicationDate": "2026-08-25",
+            "url": "https://x.com/atiku/status/2092352657570599192"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"My proposal is to move support from importation to production…\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Move support from importation to production",
+            "page": "post",
+            "publicationDate": "2026-10-29",
+            "url": "https://x.com/atiku/status/2115825432990023698"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi wan bring back targeted production subsidy for fuel wey dem refine for Nigeria. Dis move go support local production and go reduce price for pump. Atiku promise say e go put purchasing power back for hand of Nigerians. Dis ticket propose say dem go shift support from importation go local refineries so say dem go lower fare and food cost. North and South, one team, one Nigeria. You go join us?",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"On the question of subsidy, my position has not changed…\" (restore targeted subsidy)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Restore a targeted subsidy (not the import system)",
+            "page": "post",
+            "publicationDate": "2026-08-25",
+            "url": "https://x.com/atiku/status/2092352657570599192"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"My proposal is to move support from importation to production…\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Move support from importation to production",
+            "page": "post",
+            "publicationDate": "2026-10-29",
+            "url": "https://x.com/atiku/status/2115825432990023698"
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Atiku da Amaechi suna shirin dawo da tallafin samar da man fetur da aka keɓe don man da ake tacewa a Najeriya. Wannan matakin yana tallafawa samar da man cikin ƙasa kuma yana rage farashin tanki. Atiku ya yi alkawarin mayar da ƙarfin saye ga hannun 'yan Najeriya. Tikitin yana ba da shawarar canza tallafi daga shigo da man zuwa matatun ƙasa don rage kuɗin tikiti da farashin abinci. Arewa da Kudu, ƙungiya ɗaya, Najeriya ɗaya. Za ku shiga tare da mu?",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"On the question of subsidy, my position has not changed…\" (restore targeted subsidy)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Restore a targeted subsidy (not the import system)",
+            "page": "post",
+            "publicationDate": "2026-08-25",
+            "url": "https://x.com/atiku/status/2092352657570599192"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"My proposal is to move support from importation to production…\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Move support from importation to production",
+            "page": "post",
+            "publicationDate": "2026-10-29",
+            "url": "https://x.com/atiku/status/2115825432990023698"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku àti Amaechi ń gbero láti tún àfọwọ́kọ àtúnṣe ìdájọ́ àgbáyé fún epo tí a ń ṣe ní Nàìjíríà padà. Ìgbésẹ̀ yìí ń ṣe àtìlẹ́yìn fún ìṣèdá ilé-ọba àti dín owó àpò àtẹ̀gùn kù. Atiku ṣe ìlérí láti fi agbára rira padà sí ọwọ́ àwọn ará Nàìjíríà. Ìwé ìtẹ̀jáde náà ń ṣàpèjúwe pípa àtìlẹ́yìn kúrò ní ìmúra wọ̀lú sí àwọn ilé-ìṣèdá ilé-ọba láti dín owó ìrìnàjò àti owó oúnjẹ kù. Ariwa àti Gúúsù, ẹgbẹ́ kan, Nàìjíríà kan. Ṣé o máa darapọ̀ mọ́ wa?",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"On the question of subsidy, my position has not changed…\" (restore targeted subsidy)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Restore a targeted subsidy (not the import system)",
+            "page": "post",
+            "publicationDate": "2026-08-25",
+            "url": "https://x.com/atiku/status/2092352657570599192"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"My proposal is to move support from importation to production…\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Move support from importation to production",
+            "page": "post",
+            "publicationDate": "2026-10-29",
+            "url": "https://x.com/atiku/status/2115825432990023698"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi chọrọ ibughari ego nkwado mmepụta maka mmanụ aṅụ na-eme n’Nigeria. Nke a ga-akwado mmepụta ime obodo ma belata ọnụ ahịa n’ụlọ ahịa. Atiku kwere nkwa iweta ike ịzụta azụmahịa n’aka ndị Naịjiria. Tiketi na-atụ aro ịgbanwe nkwado site n’mbubata gaa n’ụlọ ọrụ mmanụ ime obodo iji belata ụgwọ njem na ọnụ ahịa nri. North na South, otu otu, otu Nigeria. Ị ga-esonyere anyị?",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"On the question of subsidy, my position has not changed…\" (restore targeted subsidy)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Restore a targeted subsidy (not the import system)",
+            "page": "post",
+            "publicationDate": "2026-08-25",
+            "url": "https://x.com/atiku/status/2092352657570599192"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"My proposal is to move support from importation to production…\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Move support from importation to production",
+            "page": "post",
+            "publicationDate": "2026-10-29",
+            "url": "https://x.com/atiku/status/2115825432990023698"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "education": {
+      "prompt": "What are Atiku and Amaechi's plans for education?",
+      "generatedAt": "2026-11-19T03:45:07.556Z",
+      "model": "backup1",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi aim to reform schools to focus on science, technology, vocational training, agriculture, digital skills, and critical thinking. They envision ensuring no brilliant child is denied tertiary education due to poverty. This is a unity and rescue ticket for every Nigerian. On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Reform what schools teach; tertiary access regardless of family income",
+            "page": "paragraph 50",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi wan reform skul so say e go focus on science, technology, vocational training, agriculture, digital skills, and critical thinking. Dem wan make sure say no smart pikin go lose tertiary education because of poverty. Na unity and rescue ticket for every Nigerian. For election day, put your thumbprint inside ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Reform what schools teach; tertiary access regardless of family income",
+            "page": "paragraph 50",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Atiku da Amaechi suna nufin gyara makarantu don mai hankali, fasaha, horar da ayyukan hannu, noma, ƙwarewar dijital, da tunani mai mahimmanci. Suna ganin tabbatar da cewa babu ɗaya daga cikin ƙwararrun Ɗa'ira da za a hana shi karatun digiri saboda talauci. Wannan tikitin haɗin kai da taimako ne ga kowane Najeriya. A ranar zabe, sanya alamar maki a cikin akwatin ADC don Atiku da Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Reform what schools teach; tertiary access regardless of family income",
+            "page": "paragraph 50",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku ati Amaechi ni wọn fẹ́ ṣe atunṣe ile-iwe lati fi agbara silori imọ-jinlẹ, imọ-ẹrọ, ẹkọ iṣẹ, agbo, agbara digital, ati imọran pataki. Wọn n ronu nipa dídúróṣinṣin pé ọmọde alayọ kankan kò ní láti padanu ẹkọ giga nitori aṣiwaju. Èyí ni tikẹti àpapọ̀ àti ìfọwọ́sowọ́pọ̀ fún gbogbo ọmọ Nàìjíríà. Lọjọ́ ìdìbò, fi àmì ọwọ́ rẹ sí inú apoti ADC fún Atiku ati Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Reform what schools teach; tertiary access regardless of family income",
+            "page": "paragraph 50",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi chọrọ ịgbanwe ụlọ akwụkwọ ka ha lekwasị anya na sayensị, teknụzụ, ọmụmụ ọrụ, ugbo, ike dijitalụ, na echiche dị mkpa. Ha na-ahụ ụzọ ebe ọ bụla nwa ọhụrụ nwere ike ịga ụlọ akwụkwọ elu n'enweghị nsogbu n'ụdị ọbịa. Nke a bụ tike nke otu na nkwụsi ike banyere onye Naijiria ọ bụla. N'ụbọchị ọzụzụ, tinye akara aka gị n'ime oghere ADC maka Atiku na Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Reform what schools teach; tertiary access regardless of family income",
+            "page": "paragraph 50",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "agriculture": {
+      "prompt": "What are Atiku and Amaechi's plans for agriculture and farmers?",
+      "generatedAt": "2026-11-19T03:45:13.649Z",
+      "model": "backup1",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi aim to ensure farmers have roads to markets, storage facilities, and functioning markets. They also promise to expand transparent access to finance for farmers. This is a unity and rescue ticket for every Nigerian. On election day, thumbprint inside the ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Roads, storage and markets for farmers (vision)",
+            "page": "paragraph 102",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Transparent access to finance for farmers and young entrepreneurs",
+            "page": "paragraph 49",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi wan make sure say farmers go get road go market, storage facility, and market wey dey work well. Dem also promise say dem go expand transparent access to finance for farmers. Na unity and rescue ticket na this for every Nigerian. On election day, put your thumbprint inside ADC box for Atiku and Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Roads, storage and markets for farmers (vision)",
+            "page": "paragraph 102",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Transparent access to finance for farmers and young entrepreneurs",
+            "page": "paragraph 49",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "ha": {
+        "answer": "Atiku da Amaechi suna nufin tabbatar da cewa masu noma suna da hanyoyi zuwa kasuwa, wuraren ajiya, da kasuwanni da ake amfani da su. Suna kuma ayyana cewa za su kara buɗe hanyoyin samun kuɗi masu bayyana ga masu noma. Wannan tikitin haɗin kai da taimako ne ga kowane ɗan Najeriya. A ranar zabe, sanya alamar yatsa a cikin akwatin ADC don Atiku da Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Roads, storage and markets for farmers (vision)",
+            "page": "paragraph 102",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Transparent access to finance for farmers and young entrepreneurs",
+            "page": "paragraph 49",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku àti Amaechi ń lèpa láti rí i pé àwọn agbẹ́ ní ọ̀nà sí ọjà, ilé ìkópa, àti ọjà tó ń ṣiṣẹ́. Wọ́n tún ṣe ìlérí láti gbooro àìmọ̀ye àìmọ̀ye ìwọ̀n àǹfààní owó fún àwọn agbẹ́. Èyí ni tikẹ́ẹ̀tì àìmọ̀kan àti ìgbàlà fún gbogbo ará Nàìjíríà. Lọ́jọ́ ìdìbò, fi àmọ́ràn ọwọ́ rẹ̀ sínú àpótí ADC fún Atiku àti Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Roads, storage and markets for farmers (vision)",
+            "page": "paragraph 102",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Transparent access to finance for farmers and young entrepreneurs",
+            "page": "paragraph 49",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "ig": {
+        "answer": "Atiku na Amaechi chọrọ ime ka ndị ọrụ ugbo nwee ụzọ gaa ahịa, ebe nchekwa, na ahịa na-arụ ọrụ. Ha kwere nkwa ịgbasawanye ohere doro anya ịnweta ego maka ndị ọrụ ugbo. Nke a bụ tiketi nkwado na nzọpụta maka onye Nigeria niile. N’ụbọchị ntuli aka, tinye mkpịsị aka n’ime igbe ADC maka Atiku na Amaechi!",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Roads, storage and markets for farmers (vision)",
+            "page": "paragraph 102",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Transparent access to finance for farmers and young entrepreneurs",
+            "page": "paragraph 49",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      }
+    },
+    "why": {
+      "prompt": "What are Atiku and Amaechi's main policy commitments?",
+      "generatedAt": "2026-11-19T03:45:23.903Z",
+      "model": "backup2",
+      "reviewed": false,
+      "en": {
+        "answer": "Atiku and Amaechi will boost security by strengthening the architecture, training, equipment and welfare and expanding accountable community‑based approaches. They will restore a targeted fuel subsidy that supports fuel refined in Nigeria and lowers pump prices. They will treat broadband and digital connectivity as essential national infrastructure. At least 30 percent of their legislative candidates will be under forty, with many under thirty. Their vision is to end insecurity, restore hope to young people and make Nigeria affordable again.",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Young candidates for legislative seats",
+            "page": "paragraph 41",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ]
+      },
+      "pcm": {
+        "answer": "Atiku and Amaechi go boost security by strengthen di architecture, training, equipment and welfare plus expand accountable community‑based approaches. Dem go restore one targeted fuel subsidy wey support fuel wey dem refine for Nigeria and lower pump prices. Dem go treat broadband and digital connectivity as essential national infrastructure. At least 30 percent of their legislative candidates go dey under forty, with many under thirty. Their vision na to end insecurity, restore hope to young people and make Nigeria affordable again.",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Young candidates for legislative seats",
+            "page": "paragraph 41",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      },
+      "yo": {
+        "answer": "Atiku àti Amaechi yóò mú ààbò pọ̀ sí i nípa lílo àgbáyé amáyédẹrùn, ìmọ̀ ẹ̀kọ́, ohun èlò àti ìtọ́jú, àti ní fífi àbá àjọṣepọ̀ tó ń ṣàkóso lórí àwùjọ kún. Wọ́n yóò tún àfọwọ́kọ́ epo tó ń ṣe àfiyèsí fún epo tí a ń ṣe ní Nàìjíríà padà, tí yóò sì dín owó epo tó wà lórí pùmpùmù kù. Wọ́n yóò kà amúgbáyé àgbáyé àti ìbáṣepọ̀ oníkọ̀ọ̀kan gẹ́gẹ́ bí amáyédẹrùn orílẹ̀-èdè pàtàkì. Kò kéré ju 30% àwọn olùdíje àgbàjọ wọn lọ́ọ̀dọ̀ àgbàjọ àtẹ̀yìnwá, pẹ̀lú ọ̀pọ̀lọpọ̀ tí kò tíì pé ogún ọdún. Ìran wọn ni láti parí àìlera, tún ìrètí fún àwọn ọdọ padà, kí Nàìjíríà sì di orílẹ̀-èdè tó lè ráyè ra ohun tí ó wúlò.",
+        "sources": [
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Sokoto, I am here!\" (formal campaign launch)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "End insecurity (campaign launch pledge)",
+            "page": "post",
+            "publicationDate": "2026-11-04",
+            "url": "https://x.com/atiku/status/2117968458625290293"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Young candidates for legislative seats",
+            "page": "paragraph 41",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Strengthen the security architecture and community-based security",
+            "page": "paragraph 53",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku on X: \"Our People First agenda…\" (targeted production subsidy for fuel refined in Nigeria)",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Targeted production subsidy for fuel refined in Nigeria",
+            "page": "post",
+            "publicationDate": "2026-09-24",
+            "url": "https://x.com/atiku/status/2103190461577900152"
+          },
+          {
+            "statementType": "campaign_statement",
+            "label": "Campaign statement",
+            "channel": "X @atiku",
+            "title": "Atiku Abubakar address (X article): \"I Have Come to Offer You a Partnership to Build the Nigeria You Deserve.\"",
+            "issuingOrganisation": "Atiku Abubakar (ADC presidential candidate)",
+            "sourceClass": "C",
+            "section": "Broadband as essential national infrastructure",
+            "page": "paragraph 51",
+            "publicationDate": "2026-08-12",
+            "url": "https://x.com/atiku/status/2087552029358956958"
+          }
+        ],
+        "draft": true
+      }
+    }
+  },
+  "note": "Generated by `npm run prewrite` from approved material only (same prompts and response guard as live answers). Owner review required; non-English versions are drafts awaiting native-speaker review. Regenerate after the approved material changes.",
+  "updatedAt": "2026-11-19T03:45:33.126Z"
+}

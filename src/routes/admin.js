@@ -56,7 +56,7 @@ const sectionBody = z.object({
 })
 const id = z.string().regex(/^[a-f0-9]{24}$/, 'not a valid id')
 
-export function adminRouter({ env, knowledge, users }) {
+export function adminRouter({ env, knowledge, users, stats = null }) {
   const router = Router()
   const secret = env.ADMIN_SESSION_SECRET
   const ttlMs = env.ADMIN_SESSION_HOURS * 3600_000
@@ -217,6 +217,12 @@ export function adminRouter({ env, knowledge, users }) {
     res.json({ ok: true, data: await knowledge.withdraw({ id: id.parse(req.params.id), adminId: req.admin._id, notes }) })
   }))
   router.post('/reindex', SUPER, h(async (req, res) => res.json({ ok: true, data: await knowledge.reindex() })))
+  // Owner request 2026-11-19: how often each model answered and how fast (the /stats page).
+  router.get('/stats', REVIEW, h(async (req, res) => {
+    if (!stats) return res.json({ ok: true, data: null })
+    const days = Math.min(Math.max(Number(req.query.days) || 7, 1), 90)
+    res.json({ ok: true, data: await stats({ days }) })
+  }))
   router.get('/audit', REVIEW, h(async (req, res) => res.json({ ok: true, data: await knowledge.auditLog({ limit: Number(req.query.limit) || 100 }) })))
 
   /* ---------------------------------------------------------------- accounts */

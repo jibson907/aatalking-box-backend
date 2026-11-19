@@ -16,7 +16,7 @@ const NOOP_STORE = { open: async () => ({ id: null, history: [] }), save: async 
  * Builds the Express app without connecting to anything, so tests can use it directly.
  * server.js adds the database connection and starts listening.
  */
-export function createApp({ env, logger, dbState, answerQuestion = null, store = NOOP_STORE, listDocuments = async () => [], admin = null, meta = null }) {
+export function createApp({ env, logger, dbState, answerQuestion = null, store = NOOP_STORE, listDocuments = async () => [], admin = null, meta = null, prewritten = null, metrics = undefined }) {
   const app = express()
   app.disable('x-powered-by')
   app.set('trust proxy', env.TRUST_PROXY) // correct client IPs behind Render/Vercel for rate limiting
@@ -55,7 +55,7 @@ export function createApp({ env, logger, dbState, answerQuestion = null, store =
   if (admin) api.use('/admin', adminRouter({ env, ...admin }))
   api.use(express.json({ limit: '16kb', strict: true }))
   api.use('/health', healthRouter({ dbState }))
-  api.use('/chat', chatRouter({ env, answerQuestion, store }))
+  api.use('/chat', chatRouter({ env, answerQuestion, store, prewritten, metrics }))
   api.use('/manifesto', manifestoRouter({ listDocuments, isDbConnected: () => dbState() === 'connected' }))
   api.use(notFound)
 

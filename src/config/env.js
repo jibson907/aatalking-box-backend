@@ -34,13 +34,36 @@ const schema = z
     GEMINI_MODEL: z.string().regex(/^[a-z0-9.-]+$/).default('gemini-3.5-flash'),
     GEMINI_GUARD_MODEL: z.string().regex(/^[a-z0-9.-]+$/).default('gemini-3.5-flash-lite'),
     GEMINI_FALLBACK_MODEL: z.string().regex(/^[a-z0-9.-]*$/).default('gemini-3.5-flash-lite'), // used when the main model's quota is used up; empty = off
+    // Owner request (2026-11-19): 'campaign' = proud campaign voice; 'neutral' = the factual explainer (e.g. for the pre-election silence period).
+    ANSWER_STYLE: z.enum(['campaign', 'neutral']).default('campaign'),
     GEMINI_TIMEOUT_MS: z.coerce.number().int().min(2000).max(120000).default(12000), // then the fallback model (Phase 14)
     GEMINI_MAX_OUTPUT_TOKENS: z.coerce.number().int().min(100).max(8192).default(2048), // includes the model's thinking
     GEMINI_TEMPERATURE: z.coerce.number().min(0).max(1).default(0.2),
     GEMINI_THINKING_LEVEL: z.enum(['minimal', 'low', 'medium', 'high']).default('low'),
+    // Gemini's own content filter (harassment, hate, dangerous, sexual). LOW = strictest; MEDIUM = Google's standard blocking level.
+    GEMINI_SAFETY_THRESHOLD: z.enum(['BLOCK_LOW_AND_ABOVE', 'BLOCK_MEDIUM_AND_ABOVE']).default('BLOCK_LOW_AND_ABOVE'),
     // Phase 8: model that translates checked English answers; empty = the answer model (best quality, about 4 s;
     // gemini-3.5-flash-lite is about 2 s but leaves more English words).
     GEMINI_TRANSLATE_MODEL: z.string().regex(/^[a-z0-9.-]*$/).default(''),
+    // Backup models (owner request 2026-11-19). Gemini stays the main model with all its settings above; backups
+    // only step in when it is slow or fails (services/ai/modelRouter.js). Keys come from the environment only.
+    GROQ_API_KEY: z.string().min(20).optional(),
+    OPENROUTER_API_KEY: z.string().min(20).optional(),
+    // Llama models are no longer offered on Groq (checked 2026-11-19); the closest current ones, measured fastest first.
+    BACKUP_1_MODEL: z.string().regex(/^[\w./:-]*$/).default('groq:qwen/qwen3.8-27b'),
+    BACKUP_2_MODEL: z.string().regex(/^[\w./:-]*$/).default('groq:openai/gpt-oss-120b'),
+    BACKUP_3_MODEL: z.string().regex(/^[\w./:-]*$/).default('openrouter:baidu/ernie-5.5-flash-preview:free'), // only fast free model with the full prompt (2026-11-19)
+    BACKUP_4_MODEL: z.string().regex(/^[\w./:-]*$/).default('openrouter:google/gemma-4-31b-it:free'),
+    BACKUP_HEAD_START_MS: z.coerce.number().int().min(500).max(20000).default(3000), // main model's head start
+    BACKUP_FIRST_WORD_MS: z.coerce.number().int().min(500).max(20000).default(4000), // a backup's time to its first word
+    BACKUP_MAX_TOKENS: z.coerce.number().int().min(50).max(2000).default(200),
+    MODEL_REST_MS: z.coerce.number().int().min(1000).max(3600000).default(60000), // after a rate limit
+    ANSWER_DEADLINE_MS: z.coerce.number().int().min(3000).max(60000).default(15000), // then the friendly "busy" message
+    // OpenRouter free models are only served when prompts may be used for training ('allow'); 'deny' turns them off.
+    OPENROUTER_DATA_COLLECTION: z.enum(['allow', 'deny']).default('allow'),
+    // TESTING ONLY: delays the main model's first word, to check that a backup takes over. Refused in production.
+    TEST_MAIN_DELAY_MS: z.coerce.number().int().min(0).max(60000).default(0),
+    TEST_FAIL_MODELS: z.string().default('').transform(csv), // TESTING ONLY: e.g. "main,backup1" answer with an error
     // Retrieval (Phase 7): embeddings model and the similarity below which an item is not considered relevant.
     GEMINI_EMBED_MODEL: z.string().regex(/^[a-z0-9.-]+$/).default('gemini-embedding-2'),
     GEMINI_EMBED_DIMENSIONS: z.coerce.number().int().refine((n) => [768, 1536, 3072].includes(n), '768, 1536 or 3072').default(768),
@@ -87,6 +110,8 @@ const schema = z
     if (!env.GEMINI_API_KEY) ctx.addIssue({ code: 'custom', path: ['GEMINI_API_KEY'], message: 'required in production' })
     if (!env.ADMIN_SESSION_SECRET) ctx.addIssue({ code: 'custom', path: ['ADMIN_SESSION_SECRET'], message: 'required in production' })
     if (env.FRONTEND_URL.length === 0) ctx.addIssue({ code: 'custom', path: ['FRONTEND_URL'], message: 'required in production' })
+    if (env.TEST_MAIN_DELAY_MS > 0) ctx.addIssue({ code: 'custom', path: ['TEST_MAIN_DELAY_MS'], message: 'testing only: must be 0 in production' })
+    if (env.TEST_FAIL_MODELS.length) ctx.addIssue({ code: 'custom', path: ['TEST_FAIL_MODELS'], message: 'testing only: must be empty in production' })
     for (const origin of env.FRONTEND_URL) {
       if (origin === '*' || !origin.startsWith('https://')) {
         ctx.addIssue({ code: 'custom', path: ['FRONTEND_URL'], message: `production origins must be https:// (got ${origin})` })

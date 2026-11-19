@@ -17,6 +17,7 @@ export const geminiOptions = (env) => ({
   apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL, guardModel: env.GEMINI_GUARD_MODEL, fallbackModel: env.GEMINI_FALLBACK_MODEL || null,
   timeoutMs: env.GEMINI_TIMEOUT_MS, maxOutputTokens: env.GEMINI_MAX_OUTPUT_TOKENS, temperature: env.GEMINI_TEMPERATURE,
   thinkingLevel: env.GEMINI_THINKING_LEVEL, translateModel: env.GEMINI_TRANSLATE_MODEL || null, embedModel: env.GEMINI_EMBED_MODEL, embedDimensions: env.GEMINI_EMBED_DIMENSIONS,
+  safetyThreshold: env.GEMINI_SAFETY_THRESHOLD,
 })
 
 /**
@@ -29,7 +30,7 @@ export const useFallback = (err) => err?.status === 429 || err?.status >= 500 ||
 const RETRYABLE = new Set([429, 500, 503])
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
-export function createGemini({ apiKey, model, guardModel, fallbackModel = null, timeoutMs = 20000, maxOutputTokens = 1024, temperature = 0.2, thinkingLevel = 'low', embedModel = 'gemini-embedding-2', embedDimensions = 768, translateModel = null, fetchImpl = fetch }) {
+export function createGemini({ apiKey, model, guardModel, fallbackModel = null, timeoutMs = 20000, maxOutputTokens = 1024, temperature = 0.2, thinkingLevel = 'low', embedModel = 'gemini-embedding-2', embedDimensions = 768, translateModel = null, safetyThreshold = 'BLOCK_LOW_AND_ABOVE', fetchImpl = fetch }) {
   if (!apiKey) throw new GeminiError('GEMINI_API_KEY is not set', { code: 'AI_NOT_CONFIGURED' })
 
   /** One retry for rate limits and overloads (waits Retry-After, at most 3 s), then gives up. */
@@ -45,26 +46,35 @@ export function createGemini({ apiKey, model, guardModel, fallbackModel = null, 
     }
   }
 
-  async function generateOnce({ model: m, contents, systemInstruction, generationConfig, tools }) {
+  const requestBody = ({ contents, systemInstruction, generationConfig, tools }) =>
+    JSON.stringify({
+      contents,
+      ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
+      generationConfig,
+      ...(tools ? { tools } : {}),
+      // Hate speech, harassment, dangerous content: the model's own filters always stay on (GEMINI_SAFETY_THRESHOLD).
+      safetySettings: ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_DANGEROUS_CONTENT', 'HARM_CATEGORY_SEXUALLY_EXPLICIT'].map(
+        (category) => ({ category, threshold: safetyThreshold }),
+      ),
+    })
+  // The caller's signal (the model router cancels a request that lost the race) plus the usual timeout.
+  const withTimeout = (signal) => (signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs))
+  const requestFailed = (err, signal) =>
+    signal?.aborted
+      ? new GeminiError('Gemini request cancelled', { code: 'CANCELLED' })
+      : new GeminiError(err?.name === 'TimeoutError' ? 'Gemini timed out' : 'Gemini request failed', { code: 'AI_UNAVAILABLE', timedOut: err?.name === 'TimeoutError' })
+
+  async function generateOnce({ model: m, contents, systemInstruction, generationConfig, tools, signal }) {
     let res
     try {
       res = await fetchImpl(`${BASE}/${encodeURIComponent(m)}:generateContent`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({
-          contents,
-          ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
-          generationConfig,
-          ...(tools ? { tools } : {}),
-          // Hate speech, harassment, dangerous content: the model's own filters stay on (strictest practical level).
-          safetySettings: ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_DANGEROUS_CONTENT', 'HARM_CATEGORY_SEXUALLY_EXPLICIT'].map(
-            (category) => ({ category, threshold: 'BLOCK_LOW_AND_ABOVE' }),
-          ),
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
+        body: requestBody({ contents, systemInstruction, generationConfig, tools }),
+        signal: withTimeout(signal),
       })
     } catch (err) {
-      throw new GeminiError(err?.name === 'TimeoutError' ? 'Gemini timed out' : 'Gemini request failed', { code: 'AI_UNAVAILABLE', timedOut: err?.name === 'TimeoutError' })
+      throw requestFailed(err, signal)
     }
     const body = await res.json().catch(() => null)
     if (!res.ok) {
@@ -83,7 +93,72 @@ export function createGemini({ apiKey, model, guardModel, fallbackModel = null, 
           suggestionsHtml: g.searchEntryPoint?.renderedContent ?? null,
         }
       : null
-    return { text, finishReason: candidate?.finishReason ?? body?.promptFeedback?.blockReason ?? 'UNKNOWN', usage: body?.usageMetadata, grounding }
+    // Which safety categories were flagged (category and probability only), for the logs when a reply is blocked.
+    const flagged = (candidate?.safetyRatings ?? body?.promptFeedback?.safetyRatings ?? []).filter((r) => r.blocked || (r.probability && r.probability !== 'NEGLIGIBLE')).map((r) => `${r.category}:${r.probability}${r.blocked ? ':blocked' : ''}`)
+    return { text, finishReason: candidate?.finishReason ?? body?.promptFeedback?.blockReason ?? 'UNKNOWN', usage: body?.usageMetadata, grounding, ...(flagged.length ? { safety: flagged } : {}) }
+  }
+
+  /**
+   * Owner request 2026-11-19: the same answer call, streamed (streamGenerateContent, server-sent events), so the
+   * model router can see when the first words arrive. Same model, settings and safety filter as answer().
+   * onText gets the text so far. No retry here: the router moves on to a backup instead.
+   */
+  async function streamOnce({ model: m, contents, systemInstruction, generationConfig, signal, onText }) {
+    let res
+    try {
+      res = await fetchImpl(`${BASE}/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+        body: requestBody({ contents, systemInstruction, generationConfig }),
+        signal: withTimeout(signal),
+      })
+    } catch (err) {
+      throw requestFailed(err, signal)
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(() => null)
+      const err = new GeminiError(`Gemini HTTP ${res.status}: ${(Array.isArray(body) ? body[0] : body)?.error?.status ?? ''}`.trim(), { status: res.status })
+      const retryAfter = Number(res.headers.get('retry-after'))
+      if (retryAfter > 0) err.retryAfterMs = retryAfter * 1000
+      throw err
+    }
+    const decoder = new TextDecoder()
+    let buffer = ''
+    let text = ''
+    let finishReason = 'UNKNOWN'
+    let flagged = []
+    try {
+      for await (const chunk of res.body) {
+        buffer += decoder.decode(chunk, { stream: true })
+        let nl
+        while ((nl = buffer.indexOf('\n')) >= 0) {
+          const line = buffer.slice(0, nl).trim()
+          buffer = buffer.slice(nl + 1)
+          if (!line.startsWith('data:')) continue
+          let event
+          try {
+            event = JSON.parse(line.slice(5))
+          } catch {
+            continue
+          }
+          const candidate = event.candidates?.[0]
+          // Thought summaries (if any) are not part of the answer.
+          const delta = (candidate?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('')
+          if (candidate?.finishReason) finishReason = candidate.finishReason
+          else if (event.promptFeedback?.blockReason) finishReason = event.promptFeedback.blockReason
+          const ratings = candidate?.safetyRatings ?? event.promptFeedback?.safetyRatings ?? []
+          const f = ratings.filter((r) => r.blocked || (r.probability && r.probability !== 'NEGLIGIBLE')).map((r) => `${r.category}:${r.probability}${r.blocked ? ':blocked' : ''}`)
+          if (f.length) flagged = f
+          if (delta) {
+            text += delta
+            onText?.(text)
+          }
+        }
+      }
+    } catch (err) {
+      throw requestFailed(err, signal)
+    }
+    return { text, finishReason, model: m, ...(flagged.length ? { safety: flagged } : {}) }
   }
 
   /**
@@ -135,12 +210,13 @@ export function createGemini({ apiKey, model, guardModel, fallbackModel = null, 
     embed,
 
     /** Scope classifier: small model, temperature 0, JSON only. */
-    async classify(question, { instruction, schema }) {
+    async classify(question, { instruction, schema, signal }) {
       const r = await generate({
         model: guardModel,
         systemInstruction: instruction,
         contents: [{ role: 'user', parts: [{ text: `<question>\n${question}\n</question>` }] }],
         generationConfig: { temperature: 0, maxOutputTokens: 1200, responseMimeType: 'application/json', responseSchema: schema, thinkingConfig: { thinkingLevel: 'minimal' } },
+        signal,
       })
       return JSON.parse(r.text)
     },
@@ -156,6 +232,12 @@ export function createGemini({ apiKey, model, guardModel, fallbackModel = null, 
         if (!useFallback(err) || !fallbackModel || fallbackModel === model) throw err
         return { ...(await generate({ model: fallbackModel, systemInstruction, contents, generationConfig })), model: fallbackModel }
       }
+    },
+
+    /** The same grounded answer, streamed, with the main model and the same settings (used by the model router). */
+    async answerStream({ systemInstruction, contents, signal, onText }) {
+      const generationConfig = { temperature, maxOutputTokens, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) }
+      return streamOnce({ model, systemInstruction, contents, generationConfig, signal, onText })
     },
 
     /**
@@ -181,15 +263,15 @@ export function createGemini({ apiKey, model, guardModel, fallbackModel = null, 
      * Phase 8: translates an answer that has already been checked in English. Temperature 0; the result is
      * checked again in code (answer.js) before it is used.
      */
-    async translate({ systemInstruction, text }) {
+    async translate({ systemInstruction, text, signal }) {
       const contents = [{ role: 'user', parts: [{ text: `<text>\n${text}\n</text>` }] }]
       const generationConfig = { temperature: 0, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'minimal' } }
       const m = translateModel || model
       try {
-        return { ...(await generate({ model: m, systemInstruction, contents, generationConfig })), model: m }
+        return { ...(await generate({ model: m, systemInstruction, contents, generationConfig, signal })), model: m }
       } catch (err) {
-        if (!useFallback(err) || !fallbackModel || fallbackModel === m) throw err
-        return { ...(await generate({ model: fallbackModel, systemInstruction, contents, generationConfig })), model: fallbackModel }
+        if (!useFallback(err) || !fallbackModel || fallbackModel === m || signal?.aborted) throw err
+        return { ...(await generate({ model: fallbackModel, systemInstruction, contents, generationConfig, signal })), model: fallbackModel }
       }
     },
   }

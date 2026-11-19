@@ -75,7 +75,7 @@ async function main() {
     const md = [
       '# Answer samples for native-speaker review (Phase 8)',
       '',
-      `Generated ${new Date().toISOString().slice(0, 10)} by \`npm run eval:languages -- --samples\`. Each answer was written and checked in English, then translated by AI; the first sentence is the fixed source note (also awaiting review in docs/translation-review.md).`,
+      `Generated ${new Date().toISOString().slice(0, 10)} by \`npm run eval:languages -- --samples\`. Each answer was written and checked in English, then translated by AI. Since 2026-11-18 answers attribute each point naturally to its source (no fixed note in front).`,
       '',
       'For each answer, please note: is it correct and natural? Does it say exactly the same as the English (no promise made stronger or weaker, no detail added or lost)? Suggested wording.',
       '',

@@ -18,7 +18,8 @@
     "eval:languages": "node src/scripts/eval-languages.js",
     "translations:review": "node src/scripts/translation-review.js",
     "research:import": "node src/scripts/import-sources.js",
-    "kb": "node src/scripts/kb.js"
+    "kb": "node src/scripts/kb.js",
+    "prewrite": "node src/scripts/prewrite-answers.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
