@@ -61,6 +61,9 @@ const schema = z
     ANSWER_DEADLINE_MS: z.coerce.number().int().min(3000).max(60000).default(15000), // then the friendly "busy" message
     // OpenRouter free models are only served when prompts may be used for training ('allow'); 'deny' turns them off.
     OPENROUTER_DATA_COLLECTION: z.enum(['allow', 'deny']).default('allow'),
+    // Device microphone (2026-11-23): recordings are turned into text by Groq Whisper (GROQ_API_KEY), never stored.
+    VOICE_TRANSCRIBE_MODELS: z.string().default('whisper-large-v3-turbo,whisper-large-v3').transform(csv),
+    VOICE_MAX_UPLOAD_KB: z.coerce.number().int().min(100).max(10000).default(3072), // about 3 min of compressed speech
     // TESTING ONLY: delays the main model's first word, to check that a backup takes over. Refused in production.
     TEST_MAIN_DELAY_MS: z.coerce.number().int().min(0).max(60000).default(0),
     TEST_FAIL_MODELS: z.string().default('').transform(csv), // TESTING ONLY: e.g. "main,backup1" answer with an error

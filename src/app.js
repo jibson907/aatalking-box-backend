@@ -8,6 +8,7 @@ import { chatRouter } from './routes/chat.js'
 import { manifestoRouter } from './routes/manifesto.js'
 import { adminRouter } from './routes/admin.js'
 import { metaRouter } from './routes/meta.js'
+import { voiceRouter } from './routes/voice.js'
 
 const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/
 const NOOP_STORE = { open: async () => ({ id: null, history: [] }), save: async () => null }
@@ -16,7 +17,7 @@ const NOOP_STORE = { open: async () => ({ id: null, history: [] }), save: async 
  * Builds the Express app without connecting to anything, so tests can use it directly.
  * server.js adds the database connection and starts listening.
  */
-export function createApp({ env, logger, dbState, answerQuestion = null, store = NOOP_STORE, listDocuments = async () => [], admin = null, meta = null, prewritten = null, metrics = undefined }) {
+export function createApp({ env, logger, dbState, answerQuestion = null, store = NOOP_STORE, listDocuments = async () => [], admin = null, meta = null, prewritten = null, metrics = undefined, transcriber = null }) {
   const app = express()
   app.disable('x-powered-by')
   app.set('trust proxy', env.TRUST_PROXY) // correct client IPs behind Render/Vercel for rate limiting
@@ -53,6 +54,8 @@ export function createApp({ env, logger, dbState, answerQuestion = null, store =
   api.use(globalRateLimit(env.RATE_LIMIT_GLOBAL_PER_MIN))
   // Phase 12: the protected admin area has its own body parsers (larger JSON, file uploads), so it comes first.
   if (admin) api.use('/admin', adminRouter({ env, ...admin }))
+  // Device microphone recordings (raw audio, before the JSON parser).
+  api.use('/voice', voiceRouter({ env, transcriber, logger }))
   api.use(express.json({ limit: '16kb', strict: true }))
   api.use('/health', healthRouter({ dbState }))
   api.use('/chat', chatRouter({ env, answerQuestion, store, prewritten, metrics }))

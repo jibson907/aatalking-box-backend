@@ -15,6 +15,7 @@ import { createModelRouter } from './services/ai/modelRouter.js'
 import { backupModelsFromEnv } from './services/ai/backupModels.js'
 import { createPrewritten } from './services/ai/prewritten.js'
 import { createMetrics } from './services/metrics.js'
+import { createTranscriber } from './services/ai/transcribe.js'
 
 let env
 try {
@@ -93,7 +94,11 @@ if (env.META_ENABLED && !answerQuestion) logger.warn('META_ENABLED but no Gemini
 const prewritten = createPrewritten({ campaign: env.ANSWER_STYLE === 'campaign' })
 const metrics = createMetrics({ isDbConnected, logger })
 admin.stats = async ({ days }) => ({ ...(await metrics.summary({ days })), now: gemini?.status?.() ?? [] })
-const app = createApp({ env, logger, dbState, answerQuestion, store, listDocuments: listApprovedDocuments, admin, meta, prewritten, metrics })
+// Device microphone first (owner request 2026-11-23): recordings → text with Groq Whisper; the browser's own speech
+// recognition is the backup (and is used for Igbo, which Whisper does not support).
+const transcriber = env.GROQ_API_KEY ? createTranscriber({ apiKey: env.GROQ_API_KEY, models: env.VOICE_TRANSCRIBE_MODELS, restMs: env.MODEL_REST_MS }) : null
+if (!transcriber) logger.warn('GROQ_API_KEY is not set: device-microphone voice is off (browser speech recognition only)')
+const app = createApp({ env, logger, dbState, answerQuestion, store, listDocuments: listApprovedDocuments, admin, meta, prewritten, metrics, transcriber })
 const stopping = new AbortController()
 
 const server = app.listen(env.PORT, () => logger.info({ port: env.PORT, env: env.NODE_ENV }, 'AA Talking Box API listening'))
