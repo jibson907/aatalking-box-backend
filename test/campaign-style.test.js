@@ -71,7 +71,8 @@ test('campaign style: a question about Amaechi is answered in the campaign voice
   const answer = async () => ({ text: 'Amaechi served as Governor of Rivers State [S1]. North and South, one team!', finishReason: 'STOP' })
   const g = { classify: async () => ({ scope: 'profile', topic: null }), answer }
   const r = await createAnswerer({ gemini: g, retrieve: async () => [], style: 'campaign', profile: async () => { throw new Error('profile fallback not expected') } })({ question: 'What is Amaechi bringing to the ticket?', history: [{ role: 'assistant', text: 'Hi' }] })
-  assert.equal(r.answer, 'Amaechi served as Governor of Rivers State. North and South, one team!')
+  // Owner request 2026-11-23: both men are described, so Atiku's vice presidency is added.
+  assert.equal(r.answer, 'Amaechi served as Governor of Rivers State. Atiku Abubakar served two terms as Vice President of Nigeria, from 1999 to 2007. North and South, one team!')
   assert.ok(r.sources.every((s) => s.label === 'Public source'))
 })
 
@@ -138,4 +139,32 @@ test('Pidgin translation that adds a negation is rejected (found 2026-11-19)', a
   assert.equal(checkTranslation(en, 'E no be say e dey oversee standard gauge lines like Lagos–Ibadan and Abuja–Kaduna.', 'pcm'), 'negation_added')
   assert.equal(checkTranslation(en, 'As Minister, Amaechi oversee standard gauge lines like Lagos–Ibadan and Abuja–Kaduna.', 'pcm'), null)
   assert.equal(checkTranslation('No child should be denied school.', 'No pikin suppose miss school.', 'pcm'), null)
+})
+
+describe('questions about the candidates describe both men (owner request 2026-11-23)', async () => {
+  const { createAnswerer: real, withBothCandidates } = await import('../src/services/ai/answer.js')
+  const { createCampaignBrief } = await import('../src/services/ai/campaignBrief.js')
+  const said = [{ role: 'assistant', text: 'Hi' }]
+  const run = (scope, text, question) =>
+    real({ gemini: { classify: async () => ({ scope, topic: null }), answer: async () => ({ text, finishReason: 'STOP' }) }, retrieve: async () => [], style: 'campaign', brief: createCampaignBrief(), profile: async () => { throw new Error('no fallback expected') } })({ question, history: said })
+
+  test("the owner's example: Atiku's two terms as Vice President are added, with the public record as a source", async () => {
+    const r = await run('profile', 'Atiku Abubakar is from Adamawa in the North, and Amaechi is from Rivers in the South [S1]. Amaechi served as Governor of Rivers State and Minister of Transportation [S1]. North and South, one team, one Nigeria.', 'Tell me about the ticket')
+    // Added after the description and before the closing campaign line, so neither man's story is split.
+    assert.match(r.answer, /^Atiku Abubakar is from Adamawa in the North, and Amaechi is from Rivers in the South. Amaechi served as Governor of Rivers State and Minister of Transportation. Atiku Abubakar served two terms as Vice President of Nigeria, from 1999 to 2007. North and South, one team, one Nigeria./)
+    assert.ok(r.sources.some((s) => /wikipedia/.test(s.url ?? '')))
+    assert.ok(r.answer.endsWith(fixedText('closingLine')))
+  })
+
+  test('an answer that only talks about Atiku gets Amaechi too; one that has both is left alone', async () => {
+    const onlyAtiku = await run('profile', 'Atiku Abubakar served two terms as Vice President of Nigeria, from 1999 to 2007 [S1]. Ready?', 'Who is Atiku?')
+    assert.match(onlyAtiku.answer, /Rotimi Amaechi served as Governor of Rivers State and as Minister of Transportation./)
+    const both = 'Atiku Abubakar served two terms as Vice President of Nigeria, from 1999 to 2007 [S1]. Amaechi was Governor of Rivers State [S1].'
+    assert.equal(withBothCandidates({ text: both.replace(/ [S1]/g, ''), citedIds: ['S1'] }, [{ id: 'S1', sourceClass: 'BG' }]).text, both.replace(/ [S1]/g, ''))
+  })
+
+  test('a plan question ("plans for schools") is answered as a plan, without the biographies', async () => {
+    const r = await run('in_scope', 'The ticket will implement free and compulsory education at primary and secondary levels [S1].', "What are Atiku and Amaechi's plans for schools?")
+    assert.doesNotMatch(r.answer, /Vice President|Governor of Rivers/)
+  })
 })

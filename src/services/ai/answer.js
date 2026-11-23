@@ -125,6 +125,8 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
     const usedSlogans = [...new Set(history.filter((m) => m.role === 'assistant').flatMap((m) => slogansIn(m.text)))]
     const options = { campaign: true, usedSlogans, maxWords: wantsLongAnswer(englishQuestion) ? 160 : 80 }
     const intro = !history.some((m) => m.role === 'assistant') // AI disclosure at the start of each conversation
+    // Owner request 2026-11-23: questions about the candidates or the ticket describe BOTH men.
+    const aboutCandidates = campaign && (guard.scope === 'profile' || (ABOUT_TICKET.test(`${englishQuestion} ${question}`) && !campaignBrief.select(`${englishQuestion} ${question}`).length))
 
     // Campaign style: questions about the candidates are answered in the campaign voice from their verified public
     // record (plus any related approved statements), under 80 words. The full profile answer below is the fallback.
@@ -134,7 +136,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       let r = await generate({ instruction: campaignInstruction('en', { usedSlogans }), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
       if (r.blocked) r = await generate({ instruction: systemInstruction('en'), evidence: ev, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
       if (r.busy) return busy()
-      if (!r.error && r.checked.ok) return finish({ checked: r.checked, evidence: ev, answerLanguage, intro, reason: 'background', ctx })
+      if (!r.error && r.checked.ok) return finish({ checked: withBothCandidates(r.checked, ev), evidence: ev, answerLanguage, intro, reason: 'background', ctx })
     }
 
     // Owner request (2026-11-16): background on the two candidates, from public sources, never "couldn't find".
@@ -181,7 +183,7 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       // security). Then retry once in the calm factual register, still checked by the campaign guard.
       if (r.blocked) r = await generate({ instruction: systemInstruction('en'), evidence, question: englishQuestion, history, options, ctx, before: [intro && 'campaignIntro'] })
       if (r.error) return busy()
-      if (r.checked.ok) return finish({ checked: r.checked, evidence, answerLanguage, intro, ctx })
+      if (r.checked.ok) return finish({ checked: aboutCandidates ? withBothCandidates(r.checked, evidence) : r.checked, evidence, answerLanguage, intro, ctx })
     }
     // Not covered (or nothing safe was left): answer positively with one promise from the ticket's top priorities.
     const pivotFound = await retrieve(PIVOT_QUERY, {})
@@ -240,6 +242,31 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
       reason: outLanguage === answerLanguage ? reason : `${reason}_in_english`,
     }
   }
+}
+
+// "Tell me about the ticket", "Who are they?", "their record"… (a plan topic such as schools or roads is answered as a plan).
+const ABOUT_TICKET = /\b(ticket|candidates?|atiku (and|&) amaechi|who (is|are)|their (record|background|achievements?|experience)|about (them|atiku|amaechi))\b/i
+// Facts from the candidates' public record (backend/src/data/candidate-profiles.json), word for word.
+const ATIKU_RECORD = 'Atiku Abubakar served two terms as Vice President of Nigeria, from 1999 to 2007.'
+const AMAECHI_RECORD = 'Rotimi Amaechi served as Governor of Rivers State and as Minister of Transportation.'
+
+/**
+ * Owner request 2026-11-23: an answer about the candidates or the ticket describes BOTH men. When the checked answer
+ * leaves out Atiku's vice presidency or Amaechi altogether, the missing fact is added after the description (before a
+ * closing question or campaign line), from
+ * the public record (which is then listed among the sources).
+ */
+export function withBothCandidates(checked, evidence) {
+  const record = evidence.find((e) => e.sourceClass === 'BG')
+  if (!record) return checked
+  const missing = [!/vice president/i.test(checked.text) && ATIKU_RECORD, !/amaechi/i.test(checked.text) && AMAECHI_RECORD].filter(Boolean)
+  if (!missing.length) return checked
+  const sentences = checked.text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  // Closing sentences (questions to the voter, campaign lines, short cheers) stay at the end.
+  let end = sentences.length
+  while (end > 1 && (/\?$/.test(sentences[end - 1]) || slogansIn(sentences[end - 1]).length || /!$/.test(sentences[end - 1]) && sentences[end - 1].split(/\s+/).length <= 8)) end--
+  const text = [...sentences.slice(0, end), ...missing, ...sentences.slice(end)].join(' ')
+  return { ...checked, text, citedIds: [...new Set([...checked.citedIds, record.id])] }
 }
 
 /** Evidence ids S1..Sn in order. */
