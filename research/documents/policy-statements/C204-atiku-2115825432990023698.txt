@@ -1,0 +1,7 @@
+source id: C204
+account: @atiku (Atiku Abubakar); verified: true
+posted: 2026-10-29T15:17:48.000Z
+original: https://x.com/atiku/status/2115825432990023698
+retrieved: 2026-11-15 via api.fxtwitter.com (read-only public mirror)
+---
+Thank you for carrying the message to the markets, garages, and parks. My proposal is to move support from importation to production, and from middlemen to Nigerian refineries, so that cheaper fuel brings down fares and food prices. The subsidy will follow the barrel. -AA

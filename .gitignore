@@ -1,0 +1,16 @@
+# Backend on its own (also covered by the project's root .gitignore).
+node_modules/
+coverage/
+
+# Environment files (secrets): only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -3,12 +3,12 @@ import { pinoHttp } from 'pino-http'
 import { randomUUID } from 'node:crypto'
 import { securityHeaders, corsAllowlist, globalRateLimit } from './middleware/security.js'
 import { notFound, errorHandler } from './middleware/errors.js'
-import { healthRouter } from './routes/health.js'
-import { chatRouter } from './routes/chat.js'
-import { manifestoRouter } from './routes/manifesto.js'
-import { adminRouter } from './routes/admin.js'
-import { metaRouter } from './routes/meta.js'
-import { voiceRouter } from './routes/voice.js'
+import { healthRouter } from './healthRoutes.js'
+import { chatRouter } from './chat/chatRoutes.js'
+import { manifestoRouter } from './knowledge/manifestoRoutes.js'
+import { adminRouter } from './admin/adminRoutes.js'
+import { metaRouter } from './social/metaRoutes.js'
+import { voiceRouter } from './voice/voiceRoutes.js'
 
 const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/
 const NOOP_STORE = { open: async () => ({ id: null, history: [] }), save: async () => null }

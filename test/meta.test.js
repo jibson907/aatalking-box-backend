@@ -5,7 +5,7 @@ import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { parseEnv } from '../src/config/env.js'
 import { createLogger } from '../src/lib/logger.js'
-import { DISCLOSURE, TYPE_PLEASE, createMetaClient, formatReply, parseEvents, validSignature } from '../src/services/social/meta.js'
+import { DISCLOSURE, TYPE_PLEASE, createMetaClient, formatReply, parseEvents, validSignature } from '../src/social/meta.js'
 
 const SECRET = 'test-app-secret-0123456789'
 const META_ENV = { META_ENABLED: 'true', META_APP_SECRET: SECRET, META_VERIFY_TOKEN: 'verify-token-0123456789', META_PAGE_ACCESS_TOKEN: 'page-token-0123456789-abcdef', META_GRAPH_VERSION: 'v24.0' }

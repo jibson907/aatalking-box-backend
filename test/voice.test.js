@@ -5,7 +5,7 @@ import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { parseEnv } from '../src/config/env.js'
 import { createLogger } from '../src/lib/logger.js'
-import { createTranscriber, fixNames } from '../src/services/ai/transcribe.js'
+import { createTranscriber, fixNames } from '../src/voice/transcribe.js'
 
 const logger = createLogger({ level: 'silent' })
 const env = (o = {}) => parseEnv({ NODE_ENV: 'test', ...o })
@@ -46,7 +46,7 @@ describe('device microphone transcription', () => {
     assert.equal((await request(app).post('/api/voice/transcribe?language=ig').set('Content-Type', 'audio/webm').send(AUDIO).expect(422)).body.error.code, 'LANGUAGE_NOT_SUPPORTED')
     assert.equal((await request(app).post('/api/voice/transcribe').set('Content-Type', 'text/plain').send('hello').expect(400)).body.error.code, 'NO_AUDIO')
     await request(app).post('/api/voice/transcribe').set('Content-Type', 'audio/webm').send(Buffer.alloc(4 * 1024 * 1024)).expect(413)
-    const failing = createApp({ env: env(), logger, dbState: () => 'connected', transcriber: { supports: () => true, transcribe: async () => { const { ModelError } = await import('../src/services/ai/backupModels.js'); throw new ModelError('x', { status: 503 }) } } })
+    const failing = createApp({ env: env(), logger, dbState: () => 'connected', transcriber: { supports: () => true, transcribe: async () => { const { ModelError } = await import('../src/ai/backupModels.js'); throw new ModelError('x', { status: 503 }) } } })
     assert.equal((await request(failing).post('/api/voice/transcribe').set('Content-Type', 'audio/webm').send(AUDIO).expect(502)).body.error.code, 'TRANSCRIBE_FAILED')
     assert.equal((await request(createApp({ env: env(), logger, dbState: () => 'connected' })).post('/api/voice/transcribe').set('Content-Type', 'audio/webm').send(AUDIO).expect(503)).body.error.code, 'VOICE_UNAVAILABLE')
   })

@@ -4,10 +4,10 @@
 // Usage: PROBE_VARIANTS=campaign,campaign+bg node src/scripts/probe-safety.js "question" [runs per variant]
 import { parseEnv } from '../config/env.js'
 import { connectDb, disconnectDb, isDbConnected } from '../config/db.js'
-import { createGemini, geminiOptions } from '../services/ai/gemini.js'
-import { createRetriever } from '../services/knowledge/retrieve.js'
-import { campaignInstruction, systemInstruction, buildContents } from '../services/ai/prompt.js'
-import { loadOfflineProfiles } from '../services/ai/profile.js'
+import { createGemini, geminiOptions } from '../ai/gemini.js'
+import { createRetriever } from '../knowledge/retrieve.js'
+import { campaignInstruction, systemInstruction, buildContents } from '../answers/prompt.js'
+import { loadOfflineProfiles } from '../answers/profile.js'
 
 const env = parseEnv()
 const gemini = createGemini({ ...geminiOptions(env), timeoutMs: 60000 })

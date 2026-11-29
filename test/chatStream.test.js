@@ -5,10 +5,10 @@ import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { parseEnv } from '../src/config/env.js'
 import { createLogger } from '../src/lib/logger.js'
-import { createAnswerer as realCreateAnswerer, stripClosing, completeSentences } from '../src/services/ai/answer.js'
-import { createPrewritten } from '../src/services/ai/prewritten.js'
-import { createMetrics } from '../src/services/metrics.js'
-import { fixedText } from '../src/services/ai/fixedTexts.js'
+import { createAnswerer as realCreateAnswerer, stripClosing, completeSentences } from '../src/answers/answer.js'
+import { createPrewritten } from '../src/answers/prewritten.js'
+import { createMetrics } from '../src/metrics/metrics.js'
+import { fixedText } from '../src/answers/fixedTexts.js'
 
 // Owner request 2026-11-19: every campaign answer ends with the closing line, exactly once (except refusals of
 // harmful questions and the "busy" message). Checked here for every campaign answer; the rest is compared as before.

@@ -11,9 +11,9 @@ import { writeFileSync } from 'node:fs'
 import mongoose from 'mongoose'
 import { parseEnv, redactUri } from '../config/env.js'
 import { applyDnsServers } from '../config/db.js'
-import { createGemini, geminiOptions } from '../services/ai/gemini.js'
-import { createRetriever } from '../services/knowledge/retrieve.js'
-import { createAnswerer } from '../services/ai/answer.js'
+import { createGemini, geminiOptions } from '../ai/gemini.js'
+import { createRetriever } from '../knowledge/retrieve.js'
+import { createAnswerer } from '../answers/answer.js'
 
 // The same two questions in each language (written for this test; native-speaker review welcome).
 const QUESTIONS = {

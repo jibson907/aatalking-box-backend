@@ -46,7 +46,7 @@ const schema = z
     // gemini-3.5-flash-lite is about 2 s but leaves more English words).
     GEMINI_TRANSLATE_MODEL: z.string().regex(/^[a-z0-9.-]*$/).default(''),
     // Backup models (owner request 2026-11-19). Gemini stays the main model with all its settings above; backups
-    // only step in when it is slow or fails (services/ai/modelRouter.js). Keys come from the environment only.
+    // only step in when it is slow or fails (ai/modelRouter.js). Keys come from the environment only.
     GROQ_API_KEY: z.string().min(20).optional(),
     OPENROUTER_API_KEY: z.string().min(20).optional(),
     // Llama models are no longer offered on Groq (checked 2026-11-19); the closest current ones, measured fastest first.

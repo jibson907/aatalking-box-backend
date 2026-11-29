@@ -1,21 +1,21 @@
 import { parseEnv } from './config/env.js'
 import { connectDb, disconnectDb, dbState, isDbConnected } from './config/db.js'
-import { createGemini, geminiOptions } from './services/ai/gemini.js'
-import { createAnswerer } from './services/ai/answer.js'
-import { createRetriever } from './services/knowledge/retrieve.js'
-import { createConversationStore } from './services/conversations.js'
+import { createGemini, geminiOptions } from './ai/gemini.js'
+import { createAnswerer } from './answers/answer.js'
+import { createRetriever } from './knowledge/retrieve.js'
+import { createConversationStore } from './chat/conversations.js'
 import { createLogger } from './lib/logger.js'
 import { createApp } from './app.js'
 import { Manifesto } from './models/index.js'
-import { listApprovedDocuments } from './routes/manifesto.js'
-import { createKnowledgeAdmin } from './services/admin/knowledge.js'
-import { createUserAdmin } from './services/admin/users.js'
-import { createMetaClient } from './services/social/meta.js'
-import { createModelRouter } from './services/ai/modelRouter.js'
-import { backupModelsFromEnv } from './services/ai/backupModels.js'
-import { createPrewritten } from './services/ai/prewritten.js'
-import { createMetrics } from './services/metrics.js'
-import { createTranscriber } from './services/ai/transcribe.js'
+import { listApprovedDocuments } from './knowledge/manifestoRoutes.js'
+import { createKnowledgeAdmin } from './admin/adminKnowledge.js'
+import { createUserAdmin } from './admin/users.js'
+import { createMetaClient } from './social/meta.js'
+import { createModelRouter } from './ai/modelRouter.js'
+import { backupModelsFromEnv } from './ai/backupModels.js'
+import { createPrewritten } from './answers/prewritten.js'
+import { createMetrics } from './metrics/metrics.js'
+import { createTranscriber } from './voice/transcribe.js'
 
 let env
 try {
@@ -29,7 +29,7 @@ const logger = createLogger({ level: env.LOG_LEVEL })
 // Without a Gemini key the chat endpoint answers 503 AI_UNAVAILABLE (production refuses to start without it).
 const main = env.GEMINI_API_KEY ? createGemini(geminiOptions(env)) : null
 // Owner request 2026-11-19: Gemini stays the main model with all its settings; backups only step in when it is
-// slow (no first word within 3 s) or fails. Same prompts, same checks (services/ai/modelRouter.js).
+// slow (no first word within 3 s) or fails. Same prompts, same checks (ai/modelRouter.js).
 const backups = backupModelsFromEnv(env, { logger })
 const gemini = main
   ? createModelRouter({

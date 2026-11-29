@@ -1,10 +1,10 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { cosine, fuseRanks, relevantMatches, similarities, embeddingText, lru } from '../src/services/knowledge/hybrid.js'
-import { chunkText } from '../src/services/knowledge/pipeline.js'
-import { guardResponse } from '../src/services/ai/responseGuard.js'
-import { retrievalQuery } from '../src/services/ai/answer.js'
-import { createGemini } from '../src/services/ai/gemini.js'
+import { cosine, fuseRanks, relevantMatches, similarities, embeddingText, lru } from '../src/knowledge/hybrid.js'
+import { chunkText } from '../src/knowledge/pipeline.js'
+import { guardResponse } from '../src/answers/responseGuard.js'
+import { retrievalQuery } from '../src/answers/answer.js'
+import { createGemini } from '../src/ai/gemini.js'
 import { parseEnv } from '../src/config/env.js'
 
 describe('hybrid retrieval helpers (Phase 7)', () => {
@@ -107,7 +107,7 @@ describe('response guard: each sentence is checked against what it cites (Phase 
   })
 
   test('owner request 2026-11-18: "the campaign hasn\'t said…" only when the visitor asked about that detail', async () => {
-    const { asksForDetail } = await import('../src/services/ai/responseGuard.js')
+    const { asksForDetail } = await import('../src/answers/responseGuard.js')
     const gap = 'Atiku promised to restore targeted subsidy [S1]. The campaign hasn\'t said how it would be funded [S1].'
     assert.equal(guardResponse(gap, ev).text, 'Atiku promised to restore targeted subsidy.')
     assert.equal(guardResponse(gap, ev, { detailAsked: true }).text, "Atiku promised to restore targeted subsidy. The campaign hasn't said how it would be funded.")
@@ -184,7 +184,7 @@ describe('response guard: every sentence names its speaker (Phase 11)', () => {
 
 describe('spoken answers stay short (owner request 2026-11-18)', () => {
   test('whole sentences up to about 90 words; sources only from what remains; more when asked', async () => {
-    const { guardResponse, wordLimit } = await import('../src/services/ai/responseGuard.js')
+    const { guardResponse, wordLimit } = await import('../src/answers/responseGuard.js')
     const ev = [
       { id: 'S1', sourceClass: 'C', text: 'We will restore targeted subsidy for fuel refined in Nigeria.', section: 'Subsidy' },
       { id: 'S2', sourceClass: 'C', text: 'We will expand broadband as essential national infrastructure.', section: 'Broadband' },
@@ -202,7 +202,7 @@ describe('spoken answers stay short (owner request 2026-11-18)', () => {
 
 describe('seen live 2026-11-19', () => {
   test('"The provided documents do not mention …" is recognised as an unrequested remark and left out', async () => {
-    const { guardResponse } = await import('../src/services/ai/responseGuard.js')
+    const { guardResponse } = await import('../src/answers/responseGuard.js')
     const ev = [{ id: 'S1', sourceClass: 'C', commitmentType: 'explicit_promise', text: 'We will restore a targeted production subsidy for fuel refined in Nigeria, with support provided to refineries.', section: 'Subsidy' }]
     // As live: the source contains "provide", so the sentence passes the citation check and must be caught as a remark.
     const r = guardResponse('Atiku has promised to restore a targeted production subsidy for fuel refined in Nigeria [S1]. The provided documents do not mention Rotimi Amaechi [S1].', ev)

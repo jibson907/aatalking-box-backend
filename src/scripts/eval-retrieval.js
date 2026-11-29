@@ -9,8 +9,8 @@
 import mongoose from 'mongoose'
 import { parseEnv, redactUri } from '../config/env.js'
 import { applyDnsServers } from '../config/db.js'
-import { createGemini, geminiOptions } from '../services/ai/gemini.js'
-import { createRetriever } from '../services/knowledge/retrieve.js'
+import { createGemini, geminiOptions } from '../ai/gemini.js'
+import { createRetriever } from '../knowledge/retrieve.js'
 
 const SUBSIDY = ['P004', 'P005', 'P006', 'P007', 'P008']
 const CASES = [

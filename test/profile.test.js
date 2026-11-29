@@ -1,9 +1,9 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { ruleScope } from '../src/services/ai/scopeGuard.js'
-import { createProfileAnswerer, groundedParts, loadOfflineProfiles, profileKind } from '../src/services/ai/profile.js'
-import { createAnswerer } from '../src/services/ai/answer.js'
-import { fixedText } from '../src/services/ai/fixedTexts.js'
+import { ruleScope } from '../src/answers/scopeGuard.js'
+import { createProfileAnswerer, groundedParts, loadOfflineProfiles, profileKind } from '../src/answers/profile.js'
+import { createAnswerer } from '../src/answers/answer.js'
+import { fixedText } from '../src/answers/fixedTexts.js'
 
 // A fictional grounded response in the shape the Gemini client returns (never stored).
 const LIVE = {

@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { hashPassword, verifyPassword, passwordProblem, temporaryPassword, createSessionToken, readSessionToken, sameSecret } from '../src/lib/auth.js'
-import { checkFileType } from '../src/services/knowledge/storage.js'
+import { checkFileType } from '../src/knowledge/storage.js'
 import { parseEnv } from '../src/config/env.js'
 
 describe('admin authentication helpers (Phase 12)', () => {

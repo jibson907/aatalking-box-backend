@@ -1,0 +1,5 @@
+# Archived originals are checked byte for byte against their SHA-256 (research/verification/source-register.csv):
+# Git must never change their line endings or anything else.
+research/documents/** -text
+research/sources/**/*.txt -text
+research/sources/**/*.pdf -text

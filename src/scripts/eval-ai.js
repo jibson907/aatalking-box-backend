@@ -5,10 +5,10 @@
 // Prints a summary and exits 1 if any check fails. Never prints the API key.
 
 import { parseEnv } from '../config/env.js'
-import { createGemini } from '../services/ai/gemini.js'
-import { createAnswerer } from '../services/ai/answer.js'
-import { scopeGuard, CLASSIFIER_INSTRUCTION, CLASSIFIER_SCHEMA } from '../services/ai/scopeGuard.js'
-import { fixedText } from '../services/ai/fixedTexts.js'
+import { createGemini } from '../ai/gemini.js'
+import { createAnswerer } from '../answers/answer.js'
+import { scopeGuard, CLASSIFIER_INSTRUCTION, CLASSIFIER_SCHEMA } from '../answers/scopeGuard.js'
+import { fixedText } from '../answers/fixedTexts.js'
 
 const env = parseEnv()
 if (!env.GEMINI_API_KEY) {

@@ -22,13 +22,13 @@ import mongoose from 'mongoose'
 import { parseEnv, redactUri } from '../config/env.js'
 import { applyDnsServers } from '../config/db.js'
 import { parseCsv, toResearchSource } from './import-sources.js'
-import { importKnowledge, reviewSource, buildIndex, ensureAdminUser, ingestFile, appendCsvRow } from '../services/knowledge/pipeline.js'
+import { importKnowledge, reviewSource, buildIndex, ensureAdminUser, ingestFile, appendCsvRow } from '../knowledge/pipeline.js'
 import { Manifesto, ManifestoSection, Policy, ResearchSource, Chunk, AdminUser } from '../models/index.js'
-import { createGemini, geminiOptions } from '../services/ai/gemini.js'
-import { createRetriever } from '../services/knowledge/retrieve.js'
+import { createGemini, geminiOptions } from '../ai/gemini.js'
+import { createRetriever } from '../knowledge/retrieve.js'
 import { hashPassword, temporaryPassword } from '../lib/auth.js'
 
-const ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const SOURCES = `${ROOT}research/verification/source-register.csv`
 const POLICIES = `${ROOT}research/policy-register.csv`
 const IMPORT_ACCOUNT = { email: 'research-import@aa-talking-box.local', name: 'Research import (Phase 6)', role: 'editor' }

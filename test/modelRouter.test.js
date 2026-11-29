@@ -1,8 +1,8 @@
 // Model router (owner request 2026-11-19): main model first, head-start race, fail-over, rests, cancellation.
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { createModelRouter, parseJsonReply } from '../src/services/ai/modelRouter.js'
-import { ModelError, createBackupModel, toMessages, normaliseCitations, parseModelSpec } from '../src/services/ai/backupModels.js'
+import { createModelRouter, parseJsonReply } from '../src/ai/modelRouter.js'
+import { ModelError, createBackupModel, toMessages, normaliseCitations, parseModelSpec } from '../src/ai/backupModels.js'
 
 const sleep = (ms, signal) =>
   new Promise((resolve, reject) => {

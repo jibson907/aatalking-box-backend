@@ -1,5 +1,5 @@
 // `npm run prewrite`: writes the pre-written answers for the four picture cards and "Why Vote ADC?"
-// (owner request 2026-11-19) to backend/src/data/prewritten-answers.json.
+// (owner request 2026-11-19) to backend/src/answers/prewritten-answers.json.
 // Each answer is produced ONCE by the normal pipeline (same prompts, same approved evidence, same response guard,
 // main model first with the backups), then translated with the usual number check. Only grounded answers are kept.
 // Run again after the approved material changes. The owner reviews the file; non-English texts need native review.
@@ -8,15 +8,15 @@
 import { writeFileSync } from 'node:fs'
 import { parseEnv } from '../config/env.js'
 import { connectDb, disconnectDb, isDbConnected } from '../config/db.js'
-import { createGemini, geminiOptions } from '../services/ai/gemini.js'
-import { createModelRouter } from '../services/ai/modelRouter.js'
-import { backupModelsFromEnv } from '../services/ai/backupModels.js'
-import { createRetriever } from '../services/knowledge/retrieve.js'
-import { createAnswerer, checkTranslation, stripClosing } from '../services/ai/answer.js'
-import { translationInstruction } from '../services/ai/prompt.js'
-import { loadPrewritten, PREWRITTEN_FILE } from '../services/ai/prewritten.js'
+import { createGemini, geminiOptions } from '../ai/gemini.js'
+import { createModelRouter } from '../ai/modelRouter.js'
+import { backupModelsFromEnv } from '../ai/backupModels.js'
+import { createRetriever } from '../knowledge/retrieve.js'
+import { createAnswerer, checkTranslation, stripClosing } from '../answers/answer.js'
+import { translationInstruction } from '../answers/prompt.js'
+import { loadPrewritten, PREWRITTEN_FILE } from '../answers/prewritten.js'
 
-// The same questions the buttons ask (frontend/src/config/policyCards.js).
+// The same questions the buttons ask (frontend/src/home/policyCards.js).
 const PRESETS = [
   { id: 'security', topic: 'security', prompt: "What are Atiku and Amaechi's plans for security?" },
   { id: 'subsidy', topic: 'subsidy', prompt: "What is Atiku and Amaechi's position on fuel subsidy and the cost of living?" },

@@ -1,0 +1,11 @@
+source id: C206
+account: @atiku (Atiku Abubakar); verified: true
+posted: 2026-11-04T13:13:25.000Z
+original: https://x.com/atiku/status/2117968458625290293
+retrieved: 2026-11-15 via api.fxtwitter.com (read-only public mirror)
+---
+Sokoto, I am here! I am deeply grateful for the rousing welcome as I formally launch my campaign for the presidency from this historic seat of faith, scholarship, and leadership.
+
+Nigerians are tired of hunger, fear, and broken promises. Today, they have a choice, a plan, and a leader ready to deliver. I will end the insecurity that haunts our communities, restore hope to our young people, and make Nigeria affordable again.
+
+The journey to rescue Nigeria begins here. Together, we will win. -AA #AtikuInSokoto

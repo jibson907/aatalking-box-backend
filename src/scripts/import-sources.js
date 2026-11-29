@@ -10,7 +10,7 @@ import { parseEnv, redactUri } from '../config/env.js'
 import { applyDnsServers } from '../config/db.js'
 import { ResearchSource } from '../models/index.js'
 
-const REGISTER = fileURLToPath(new URL('../../../research/verification/source-register.csv', import.meta.url))
+const REGISTER = fileURLToPath(new URL('../../research/verification/source-register.csv', import.meta.url))
 
 /** Minimal CSV parser (quoted fields, doubled quotes, commas inside quotes). */
 export function parseCsv(text) {

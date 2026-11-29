@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseCsv, toResearchSource } from '../src/scripts/import-sources.js'
-import { importKnowledge, verifyArchives, quoteFoundIn } from '../src/services/knowledge/pipeline.js'
+import { importKnowledge, verifyArchives, quoteFoundIn } from '../src/knowledge/pipeline.js'
 import { ResearchSource } from '../src/models/index.js'
 
-const register = readFileSync(new URL('../../research/verification/source-register.csv', import.meta.url), 'utf8')
+const register = readFileSync(new URL('../research/verification/source-register.csv', import.meta.url), 'utf8')
 
 describe('quote matching', () => {
   test('ignores whitespace and curly-quote differences but not wording', () => {
@@ -62,9 +62,9 @@ describe('research register (Phase 6)', () => {
   })
 
   test('every archived original matches its SHA-256, and every official quote in the policy register is found word for word', async () => {
-    const root = fileURLToPath(new URL('../../', import.meta.url))
+    const root = fileURLToPath(new URL('../', import.meta.url))
     assert.deepEqual(verifyArchives(root, rows), [])
-    const policies = parseCsv(readFileSync(new URL('../../research/policy-register.csv', import.meta.url), 'utf8'))
+    const policies = parseCsv(readFileSync(new URL('../research/policy-register.csv', import.meta.url), 'utf8'))
     assert.ok(policies.length >= 17)
     await importKnowledge({ root, sources: rows, policies, submitterId: null, dryRun: true })
     for (const cat of ['security', 'subsidy', 'education', 'agriculture']) assert.ok(policies.some((p) => p.category === cat), cat)
@@ -72,8 +72,8 @@ describe('research register (Phase 6)', () => {
   })
 
   test('the import refuses a quote that is not in the original, a tampered archive, a class mismatch, or an excluded source', async () => {
-    const root = fileURLToPath(new URL('../../', import.meta.url))
-    const policies = parseCsv(readFileSync(new URL('../../research/policy-register.csv', import.meta.url), 'utf8'))
+    const root = fileURLToPath(new URL('../', import.meta.url))
+    const policies = parseCsv(readFileSync(new URL('../research/policy-register.csv', import.meta.url), 'utf8'))
     const forged = policies.map((p) => (p.policyId === 'P004' ? { ...p, quote: 'I will restore targeted subsidy and give every family N50,000.' } : p))
     await assert.rejects(importKnowledge({ root, sources: rows, policies: forged, submitterId: null, dryRun: true }), /P004: quote not found word for word/)
     const tampered = rows.map((r) => (r.sourceId === 'C201' ? { ...r, sha256: '0'.repeat(64) } : r))

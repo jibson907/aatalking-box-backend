@@ -14,8 +14,8 @@ import { createApp } from '../src/app.js'
 import { createLogger } from '../src/lib/logger.js'
 import { hashPassword } from '../src/lib/auth.js'
 import { AdminUser, Chunk, Manifesto, AuditLog } from '../src/models/index.js'
-import { createKnowledgeAdmin } from '../src/services/admin/knowledge.js'
-import { createUserAdmin } from '../src/services/admin/users.js'
+import { createKnowledgeAdmin } from '../src/admin/adminKnowledge.js'
+import { createUserAdmin } from '../src/admin/users.js'
 
 const baseEnv = parseEnv()
 const env = Object.freeze({ ...baseEnv, NODE_ENV: 'test', ADMIN_SESSION_SECRET: randomBytes(32).toString('hex'), RATE_LIMIT_GLOBAL_PER_MIN: 10_000, ADMIN_LOGIN_PER_15MIN: 1000 })

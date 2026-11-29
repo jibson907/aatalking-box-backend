@@ -1,9 +1,9 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { ruleScope, scopeGuard } from '../src/services/ai/scopeGuard.js'
-import { createAnswerer, chooseLanguage, checkTranslation } from '../src/services/ai/answer.js'
-import { fixedText, allFixedTexts, REVIEWED } from '../src/services/ai/fixedTexts.js'
-import { translationInstruction } from '../src/services/ai/prompt.js'
+import { ruleScope, scopeGuard } from '../src/answers/scopeGuard.js'
+import { createAnswerer, chooseLanguage, checkTranslation } from '../src/answers/answer.js'
+import { fixedText, allFixedTexts, REVIEWED } from '../src/answers/fixedTexts.js'
+import { translationInstruction } from '../src/answers/prompt.js'
 import { LANGUAGES } from '../src/models/enums.js'
 
 // Fictional test evidence (never stored).
@@ -151,7 +151,7 @@ describe('fixed texts in every language', () => {
 })
 
 describe('spelled-out numbers are checked like digits (Phase 8)', async () => {
-  const { guardResponse, wordsToDigits } = await import('../src/services/ai/responseGuard.js')
+  const { guardResponse, wordsToDigits } = await import('../src/answers/responseGuard.js')
   test('quantities before a unit become digits; other uses of number words are left alone', () => {
     assert.equal(wordsToDigits('within thirty days and twenty-five percent, two trillion naira'), 'within 30 days and 25 percent, 2 trillion naira')
     assert.equal(wordsToDigits('the two candidates and one of the plans'), 'the two candidates and one of the plans')

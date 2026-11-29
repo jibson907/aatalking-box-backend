@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { createGemini, useFallback } from '../src/services/ai/gemini.js'
+import { createGemini, useFallback } from '../src/ai/gemini.js'
 
 const ok = (text) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] }), { status: 200 })
 // The main model never answers (until the request is aborted by the timeout); the fallback answers at once.
