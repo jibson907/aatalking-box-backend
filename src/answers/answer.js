@@ -57,7 +57,7 @@ const toSource = (e) => ({
 /**
  * @param {{ gemini, retrieve, logger }} deps  retrieve(question, { topic }) → evidence[] (approved, classes A–D only)
  */
-export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }), sourceStatus = async () => ({ joint: false, party: false }), style = 'neutral', brief = null }) {
+export function createAnswerer({ gemini, retrieve, logger, profile = createProfileAnswerer({ gemini, logger }), sourceStatus = async () => ({ joint: false, party: false }), style = 'neutral', brief = null, prefetch = null }) {
   const campaign = style === 'campaign'
   const campaignBrief = campaign ? (brief ?? createCampaignBrief()) : null
   const classifyWith = (ctx) => (q) => gemini.classify(q, { instruction: CLASSIFIER_INSTRUCTION, schema: CLASSIFIER_SCHEMA, signal: ctx.signal, trace: ctx.trace })
@@ -93,6 +93,9 @@ export function createAnswerer({ gemini, retrieve, logger, profile = createProfi
 
   async function answerCore({ question, language = 'en', topic = null, history = [], signal = null, trace = null, onText = null }) {
     const ctx = { signal, trace, onText: null }
+    // Speed (2026-11-29): an English question is searched with its own words, so its embedding can start now,
+    // alongside the classifier; the search then reuses it.
+    if (prefetch && language === 'en') prefetch(retrievalQuery(question, history))
     const guard = await scopeGuard(question, { classify: classifyWith(ctx), topicHint: topic })
     // Campaign style: a question that plainly matches a plan topic ("My pikin no fit pay school fees") is in scope
     // even if the AI classifier said off-topic (found 2026-11-19). Off-topic decisions made by the fixed rules stay.

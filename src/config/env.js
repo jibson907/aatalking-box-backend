@@ -54,7 +54,7 @@ const schema = z
     BACKUP_2_MODEL: z.string().regex(/^[\w./:-]*$/).default('groq:openai/gpt-oss-120b'),
     BACKUP_3_MODEL: z.string().regex(/^[\w./:-]*$/).default('openrouter:baidu/ernie-5.5-flash-preview:free'), // only fast free model with the full prompt (2026-11-19)
     BACKUP_4_MODEL: z.string().regex(/^[\w./:-]*$/).default('openrouter:google/gemma-4-31b-it:free'),
-    BACKUP_HEAD_START_MS: z.coerce.number().int().min(500).max(20000).default(3000), // main model's head start
+    BACKUP_HEAD_START_MS: z.coerce.number().int().min(500).max(20000).default(1500), // longest wait before the next model also starts
     BACKUP_FIRST_WORD_MS: z.coerce.number().int().min(500).max(20000).default(4000), // a backup's time to its first word
     BACKUP_MAX_TOKENS: z.coerce.number().int().min(50).max(2000).default(200),
     MODEL_REST_MS: z.coerce.number().int().min(1000).max(3600000).default(60000), // after a rate limit

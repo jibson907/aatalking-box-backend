@@ -1,9 +1,13 @@
-// Model router (owner request 2026-11-19): Gemini stays the MAIN model, unchanged; backups only step in when it is
-// slow or fails. "Head start" race:
-//   1. The question goes to the main model first.
-//   2. No first word within BACKUP_HEAD_START_MS (3 s)? The first healthy backup is started too; the main model
-//      keeps going. Whichever starts answering first wins; the other request is cancelled.
-//   3. The main model fails (429, 5xx, timeout, empty answer)? Straight to the backups, in order.
+// Model orchestrator. Owner request 2026-11-19: Gemini main, backups when it is slow or fails. Owner request
+// 2026-11-29 ("taking forever… orchestrate among the available models"): every call now goes FIRST to the model
+// that has been fastest lately for that kind of call (classify / answer / translate), measured live:
+//   1. Order: healthy models sorted by their recent time to first word (+ a penalty for recent failures). Before any
+//      measurement the configured order is used (Gemini, then the backups in order). What is learned fades over a
+//      few minutes, so a model that was slow gets tried again.
+//   2. Hedge: if the leading model has no first word after about 1.5 × its usual time (at least 0.6 s, at most
+//      BACKUP_HEAD_START_MS, 1.5 s; 1 s for the classifier), the next model starts too. First to answer wins; the
+//      other request is cancelled. At most two models run at once.
+//   3. The leading model fails (429, 5xx, timeout, empty answer)? Straight to the next ones, in order.
 //   4. A backup that fails or has no first word within BACKUP_FIRST_WORD_MS (4 s) is cancelled; the next one starts.
 //   5. A model that hits a rate limit (429) "rests" for MODEL_REST_MS (60 s) and is skipped; then it is tried again.
 //      The scope classifier (a tiny call, normally about 1 s) gets a 1.5 s head start instead of 3 s.
@@ -35,7 +39,10 @@ export function parseJsonReply(text) {
   return JSON.parse(s.slice(start, end + 1))
 }
 
-export function createModelRouter({ main, backups = [], headStartMs = 3000, classifyHeadStartMs = 1500, firstWordMs = 4000, restMs = 60000, logger = null, now = Date.now, testMainDelayMs = 0, testFail = [] }) {
+// Typical time to first word before anything is measured (the configured order adds 400 ms per place).
+const PRIOR_MS = { classify: 1200, answer: 2500, translate: 2500 }
+
+export function createModelRouter({ main, backups = [], headStartMs = 3000, classifyHeadStartMs = 1000, firstWordMs = 4000, restMs = 60000, minHedgeMs = 600, forgetMs = 300000, logger = null, now = Date.now, testMainDelayMs = 0, testFail = [] }) {
   const resting = new Map() // model id → rest ends at (ms)
   const isResting = (id) => (resting.get(id) ?? 0) > now()
   const rest = (id) => {
@@ -45,6 +52,31 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
 
   const mainCandidate = { id: 'main', label: `main (Gemini ${main.model})`, main: true }
   const candidates = [mainCandidate, ...backups.map((b) => ({ id: b.id, label: b.label, backup: b }))]
+  candidates.forEach((c, i) => (c.rank = i))
+
+  // Live speed per model and kind of call: smoothed time to first word, fading back to the prior over forgetMs.
+  const speed = new Map() // "purpose:id" → { ms, at }
+  const penalties = new Map() // id → { ms, at }: recent failures, halving every minute
+  const prior = (c, purpose) => (PRIOR_MS[purpose] ?? 2500) + 400 * c.rank
+  const expected = (c, purpose) => {
+    const p = prior(c, purpose)
+    const s = speed.get(purpose + ':' + c.id)
+    if (!s) return p
+    return p + (s.ms - p) * 0.5 ** ((now() - s.at) / forgetMs)
+  }
+  const penalty = (c) => {
+    const p = penalties.get(c.id)
+    return p ? p.ms * 0.5 ** ((now() - p.at) / 60000) : 0
+  }
+  const score = (c, purpose) => expected(c, purpose) + penalty(c)
+  // A measured first word (or a lower bound, for a request cancelled while it was still waiting).
+  const learn = (c, purpose, ms, { atLeast = false } = {}) => {
+    const key = purpose + ':' + c.id
+    const current = expected(c, purpose)
+    if (atLeast && ms <= current) return
+    speed.set(key, { ms: speed.has(key) ? current * 0.6 + ms * 0.4 : ms, at: now() })
+  }
+  const punish = (c) => penalties.set(c.id, { ms: penalty(c) + 4000, at: now() })
 
   /**
    * Runs one call through the race. `call(candidate, signal, onText)` → { text, … }. onText (optional) receives
@@ -52,7 +84,7 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
    */
   function race({ purpose, call, onText, signal, trace, headStart = headStartMs }) {
     const t0 = now()
-    const queue = candidates.filter((c) => !isResting(c.id))
+    const queue = candidates.filter((c) => !isResting(c.id)).sort((a, b) => score(a, purpose) - score(b, purpose) || a.rank - b.rank)
     const attempts = []
     if (!queue.length) {
       const err = new ModelError('all models are resting', { code: 'AI_BUSY' })
@@ -93,9 +125,8 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
       }
       const failOver = () => {
         if (done || winner) return
-        // One backup at a time: if one is already running (started by the head start), it carries on.
-        const backupRunning = [...running.keys()].some((id) => id !== 'main')
-        const launched = !backupRunning && launchNext()
+        // At most two at once: if another model is still running (started by the hedge), it carries on.
+        const launched = running.size < 2 && launchNext()
         if (!launched && running.size === 0) {
           const err = new ModelError('every model failed', { code: 'AI_BUSY' })
           trace?.push({ purpose, attempts, totalMs: now() - t0, error: 'AI_BUSY' })
@@ -107,24 +138,29 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
         winner = c
         r.firstAt = now()
         r.timers.forEach(clearTimeout)
+        learn(c, purpose, r.firstAt - r.startedAt)
         // Cancel everyone else: the first model to start answering wins.
         for (const [id, other] of running) {
           if (id === c.id) continue
           other.timers.forEach(clearTimeout)
           other.controller.abort()
           attempts.push({ model: id, outcome: 'cancelled', ms: now() - other.startedAt })
+          const loser = candidates.find((x) => x.id === id)
+          if (loser) learn(loser, purpose, now() - other.startedAt, { atLeast: true }) // it was at least this slow
           running.delete(id)
         }
         return true
       }
 
+      let launchedCount = 0
       function launch(c) {
         const controller = new AbortController()
         const r = { controller, timers: [], startedAt: now(), firstAt: null }
         running.set(c.id, r)
-        if (c.main) {
-          // Head start: if the main model hasn't started answering in time, a backup starts as well.
-          r.timers.push(setTimeout(() => !winner && !done && launchNext(), headStart))
+        if (launchedCount++ === 0) {
+          // Hedge: if the leading model hasn't started answering in its usual time, the next one starts as well.
+          const hedgeMs = Math.min(headStart, Math.max(minHedgeMs, Math.round(expected(c, purpose) * 1.5)))
+          r.timers.push(setTimeout(() => !winner && !done && running.size < 2 && launchNext(), hedgeMs))
         } else {
           // A backup must start answering within firstWordMs, otherwise the next one is tried.
           r.timers.push(setTimeout(() => {
@@ -132,6 +168,8 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
             controller.abort()
             running.delete(c.id)
             attempts.push({ model: c.id, outcome: 'no first word in time', ms: now() - r.startedAt })
+            learn(c, purpose, now() - r.startedAt, { atLeast: true })
+            punish(c)
             failOver()
           }, firstWordMs))
         }
@@ -163,6 +201,7 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
             const wasRunning = running.delete(c.id)
             if (err?.status === 429) rest(c.id)
             if (err?.code === 'CANCELLED' && !wasRunning) return // cancelled by the router itself
+            punish(c)
             attempts.push({ model: c.id, outcome: outcomeOf(err), ms: now() - r.startedAt })
             if (winner === c) winner = null // failed after its first words: try the next model from the start
             failOver()
@@ -173,7 +212,15 @@ export function createModelRouter({ main, backups = [], headStartMs = 3000, clas
     })
   }
 
-  const mainStatus = () => candidates.map((c) => ({ model: c.id, label: c.label, resting: isResting(c.id), restingUntil: isResting(c.id) ? new Date(resting.get(c.id)).toISOString() : null }))
+  const mainStatus = () =>
+    candidates.map((c) => ({
+      model: c.id,
+      label: c.label,
+      resting: isResting(c.id),
+      restingUntil: isResting(c.id) ? new Date(resting.get(c.id)).toISOString() : null,
+      // Live speed: usual time to first word per kind of call (what the orchestrator orders by).
+      usualMs: Object.fromEntries(Object.keys(PRIOR_MS).map((p) => [p, Math.round(score(c, p))])),
+    }))
 
   return {
     // Unchanged main-model features.

@@ -88,8 +88,38 @@ describe('model router', () => {
     assert.equal(m.log.calls, 1, 'main skipped while resting')
     assert.equal(router.status()[0].resting, true)
     t += 250
+    assert.equal(router.status()[0].resting, false, 'the rest is over')
+    // Orchestrator (2026-11-29): right after its rest the main model is back in the pool but the backup has just
+    // proved faster, so it leads; once that has faded (it halves every 5 minutes) the main model is tried first again.
+    t += 1_800_000
     await router.answer({ contents: [] })
     assert.equal(m.log.calls, 2, 'main tried again after its rest')
+  })
+
+  test('orchestration: the model that has been fastest lately goes first, with a short hedge', async () => {
+    // Main is slow (400 ms), the backup quick (10 ms).
+    const m = fake('main', { delay: 400 })
+    const b = fake('b1', { delay: 10 })
+    const router = createModelRouter({ main: mainFrom(m), backups: [backupFrom('backup1', b)], ...T })
+    assert.equal((await router.answer({ contents: [] })).modelId, 'backup1', 'first call: main leads, the hedge lets the backup win')
+    assert.equal(m.log.calls, 1)
+    const r = await router.answer({ contents: [] })
+    assert.equal(r.modelId, 'backup1')
+    assert.equal(m.log.calls, 1, 'second call: the backup goes first and answers alone; main is not called')
+    assert.ok(r.attempts.length === 1 && r.attempts[0].model === 'backup1')
+    const usual = router.status().map((s) => s.usualMs.answer)
+    assert.ok(usual[1] < usual[0], 'the backup is now the usual fastest for answers')
+  })
+
+  test('orchestration: speed is learned per kind of call', async () => {
+    const m = fake('main', { delay: 400 })
+    const b = fake('b1', { delay: 10 })
+    const router = createModelRouter({ main: mainFrom(m), backups: [backupFrom('backup1', b)], ...T })
+    await router.answer({ contents: [] })
+    await router.answer({ contents: [] })
+    const [main, backup] = router.status()
+    assert.ok(backup.usualMs.answer < main.usualMs.answer)
+    assert.ok(main.usualMs.classify < backup.usualMs.classify, 'nothing learned about the classifier yet: configured order')
   })
 
   test('everything fails → AI_BUSY; a trace records every attempt', async () => {
